@@ -54,6 +54,7 @@ python -X utf8 scripts\validate_cases.py examples
 
 ## 在其他 Agent 中使用
 
+- 豆包 / 豆包工作：选择「上传技能」，上传 Releases 中的 zip 包
 - 只能上传一个文件：使用 `agent-prompt.md`
 - 上下文较小或只支持规则文件：使用 `agent-prompt-lite.md`
 - 各平台接入方式见 `AGENT_COMPATIBILITY.md`

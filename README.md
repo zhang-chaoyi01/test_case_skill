@@ -53,6 +53,7 @@
 
 ### 其他 Agent
 
+- 豆包 / 豆包工作：选择「上传技能」，上传 Releases 中的 `test-case-design-skill-v1.3.5.zip`
 - 只能上传一个文件：使用 `test-case-design/agent-prompt.md`
 - 上下文较小或只支持规则文件：使用 `test-case-design/agent-prompt-lite.md`
 - 各平台接入方式见 [AGENT_COMPATIBILITY.md](test-case-design/AGENT_COMPATIBILITY.md)

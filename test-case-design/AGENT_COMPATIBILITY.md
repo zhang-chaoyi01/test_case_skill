@@ -15,6 +15,7 @@
 | Agent | 推荐方式 | 说明 |
 |---|---|---|
 | WorkBuddy | 导入 `test-case-design/` 文件夹或 zip | 保留目录结构和全部 Markdown 文件 |
+| 豆包 / 豆包工作 | 上传技能，选择 zip 包 | 使用 Releases 中的 `test-case-design-skill-v1.3.5.zip` |
 | Codex | 放入 `%USERPROFILE%\.codex\skills\test-case-design` | 使用 `SKILL.md` 和 `agents/openai.yaml` |
 | Claude Code | 放入 `~/.claude/skills/test-case-design` 或项目 `.claude/skills/` | 保留完整目录 |
 | ChatGPT / Claude Projects | 上传完整目录，或使用 `agent-prompt.md` | 云端 Agent 没有本地路径，只能上传或粘贴 |
