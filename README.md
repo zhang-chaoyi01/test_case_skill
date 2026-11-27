@@ -1,41 +1,80 @@
 # Test Case Skill
 
-通用 UI 测试用例设计 skill，支持 Web、响应式 Web 和移动 Web。
+> 把页面需求，变成一套能执行、能追溯、能交付的 UI 测试用例。
 
-## 使用
+不是让模型随手列几条用例。先拆需求、建 UI 模型、做覆盖矩阵，再按覆盖项生成用例。每条用例都能说明：测什么、为什么测、依据在哪、哪些还没确认。
 
-WorkBuddy：
+支持 Web、响应式 Web、移动 Web。纯接口、性能、专业安全测试不在范围内。
 
-- 导入 `test-case-design/` 文件夹
-- 或下载 Releases 中的 `test-case-design-skill-v1.3.2.zip` 导入
+## 为什么值得用
 
-Codex：
+- **不是用例堆量**：先建覆盖矩阵，再生成用例，减少漏测和重复。
+- **每条用例可追溯**：需求编号 → 覆盖项 → 用例 → 后置条件。
+- **该确认的会标出来**：需求没给的文案、阈值、平台，不硬编，统一标“待确认”。
+- **方法真的落地**：等价类、边界值、判定表、状态迁移、场景法、错误推测、正交组合，每种都有操作卡。
+- **风险按需加载**：安全、弱网/断网/超时、可访问性、响应式，不默认铺满所有页面。
+- **样例能直接看**：登录、注册、数据表格、文件上传、弹窗/抽屉、可访问性都有完整示例。
 
-- 将 `test-case-design/` 放入 `%USERPROFILE%\.codex\skills\test-case-design`
+## 30 秒上手
+
+### WorkBuddy
+
+- [下载 `test-case-design-skill-v1.3.2.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v1.3.2/test-case-design-skill-v1.3.2.zip) 并导入
+- 或直接导入 `test-case-design/` 文件夹
+
+### Codex
+
+将 `test-case-design/` 放入：
+
+```text
+%USERPROFILE%\.codex\skills\test-case-design
+```
+
+## 它会产出什么
+
+```text
+需求条目 R02
+  ↓
+覆盖矩阵：reg-username-length（边界值：2 / 3 / 20 / 21）
+  ↓
+用例：TC-006（可执行，含前置、数据、步骤、预期、后置）
+```
+
+除用例本身，还会给出需求来源、UI 模型、覆盖矩阵、校验摘要和未决问题。
 
 ## 目录
 
 ```text
 test-case-design/
-  SKILL.md
-  METHODS.md
-  SECURITY.md
-  RELIABILITY.md
-  VALIDATION.md
-  CHANGELOG.md
-  LICENSE
-  agents/
-  checklists/
-  examples/
-  references/
-  scripts/
+  SKILL.md             技能主说明：输入、流程、输出契约
+  METHODS.md           7 种测试设计方法操作卡
+  SECURITY.md          UI 层安全测试，按页面风险触发
+  RELIABILITY.md       弱网、断网、超时、重试、重复提交
+  VALIDATION.md        已验证内容与验证边界
+  CHANGELOG.md         版本记录
+  LICENSE              MIT
+  agents/              Codex / OpenAI 技能元数据
+  checklists/          交付前质量检查清单
+  examples/            登录、注册、表格、上传、浮层等完整样例
+  references/          UI 模型、覆盖矩阵、用例契约和组件覆盖包
+  scripts/             validate_cases.py：校验矩阵、字段和覆盖追溯
 
 validation/
-  registration-acceptance-v1.3.0.md
+  registration-acceptance-v1.3.0.md  历史验收输出
 ```
+
+## 已验证
+
+当前示例校验结果：
+
+```text
+Validation passed: 7 file(s), 66 matrix row(s), 23 case(s).
+```
+
+覆盖矩阵、用例字段、需求来源和后置条件都会经过校验，不是只靠提示词“感觉生成”。
 
 ## 版本
 
 当前版本：`1.3.2`
 
-变更记录：`test-case-design/CHANGELOG.md`
+变更记录见 `test-case-design/CHANGELOG.md`。
