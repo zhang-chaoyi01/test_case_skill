@@ -30,8 +30,6 @@ references/accessibility.md      键盘、焦点、读屏和视觉可访问性
 references/platform-i18n.md      多端、响应式、语言、时区和 RTL
 SECURITY.md                      按需触发的 UI 层安全测试
 RELIABILITY.md                   按需触发的异常/容错测试
-workbuddy-prompt.md              从源文件合并的单文件版
-scripts/build_workbuddy.py       重新生成单文件版
 scripts/validate_cases.py        校验矩阵、字段和覆盖追溯
 checklists/quality.md            发布和交付前检查清单
 examples/                        表单、表格、文件和抽屉验收样例
@@ -42,15 +40,7 @@ LICENSE                          MIT
 
 ## 在 WorkBuddy 中使用
 
-如果 WorkBuddy 支持导入整个技能文件夹，导入本目录并保留所有 Markdown 文件。
-
-如果 WorkBuddy 只支持单个提示词，使用 `workbuddy-prompt.md`。不要只复制 `SKILL.md`，否则会缺少方法与按需模块。
-
-修改源文件后，在技能目录运行：
-
-```powershell
-python scripts\build_workbuddy.py
-```
+WorkBuddy 可直接导入本目录，或使用 Releases 中的压缩包。导入时保留目录结构和全部 Markdown 文件。
 
 校验示例输出：
 
