@@ -30,7 +30,7 @@ METHOD_FIELDS = {
     "异常/容错": ("failure_type",),
 }
 CASE_FIELDS = (
-    "用例标题",
+    "用例描述",
     "执行状态",
     "依据类型",
     "覆盖项（coverage_ids）",
@@ -151,7 +151,7 @@ def parse_cases(text: str) -> list[tuple[int, str]]:
     cases: list[tuple[int, str]] = []
     for match in re.finditer(r"```(?:text|markdown)\s*\n(.*?)```", text, re.S):
         body = match.group(1)
-        if "用例标题：" in body:
+        if "用例描述：" in body:
             line_number = text[: match.start()].count("\n") + 1
             cases.append((line_number, body))
     return cases

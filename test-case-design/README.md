@@ -84,7 +84,7 @@ python -X utf8 scripts\validate_cases.py examples
 用例必须包含：
 
 ```text
-用例标题
+用例描述
 执行状态
 依据类型
 覆盖项
@@ -106,6 +106,8 @@ python -X utf8 scripts\validate_cases.py examples
 
 只有所有关键预期和数据都由需求原文或已批准项目约定定义时，用例才能标为“可执行”。页面实现观察可用于确认现状和准备数据，但不能替代产品预期。
 
+`用例描述` 用完整中文句子写清“页面 + 条件 + 操作 + 可观察结果”，使用逗号、句号，不要只写功能名或短语。
+
 ## 设计原则
 
 - UI 与接口分开
@@ -120,6 +122,6 @@ python -X utf8 scripts\validate_cases.py examples
 
 ## 版本
 
-当前版本：`1.3.3`
+当前版本：`1.3.4`
 
 详细变更见 `CHANGELOG.md`。
