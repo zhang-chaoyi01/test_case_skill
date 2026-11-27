@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.2 - 2026-11-27
+
+- 技能目录由 `ui-case-design` 改为 `test-case-design`，名称改为通用 UI 测试用例设计
+- 清理仓库中的历史发布包、空 Codex 配置和内部上下文摘要
+- 项目 PRD 不再随 skill 仓库发布，仅保留在本地需求文档
+- 注册页验收输出移入 `validation/`，并标记为历史记录
+- 新增 `.gitignore`
+- 生成规则和用例契约不变
+
 ## 1.3.1 - 2026-11-27
 
 - 在 `SKILL.md`、`references/schema.md` 和 `VALIDATION.md` 中为英文字段补充中文解释

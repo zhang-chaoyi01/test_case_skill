@@ -15,6 +15,13 @@
 | `matrix row(s)` | 覆盖矩阵行数量 |
 | `case(s)` | 测试用例数量 |
 
+## 1.3.2 仓库整理
+
+- 技能目录改为 `test-case-design`
+- 移除历史发布包、空 Codex 配置和内部上下文摘要
+- 项目 PRD 不进入公开仓库
+- 生成规则、矩阵契约和校验逻辑未改变
+
 ## 1.3.1 文档可读性修订
 
 - [x] `SKILL.md` 中所有契约字段和矩阵方法字段都有中文解释
@@ -54,7 +61,7 @@ Validation passed: 7 file(s), 66 matrix row(s), 23 case(s).
 
 含义：校验通过；7 个文件、66 个矩阵行、23 条用例。
 
-使用工作区中的用户注册 PRD 进行了一次完整验收生成：
+使用一份本地注册需求进行了一次完整验收生成：
 
 ```text
 Validation passed: 1 file(s), 28 matrix row(s), 25 case(s).

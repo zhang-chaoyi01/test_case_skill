@@ -1,8 +1,8 @@
-# UI 用例设计 Skill
+# 通用 UI 测试用例设计 Skill
 
 从 Web 页面需求生成可执行、可追溯的 UI 测试用例。
 
-当前完整支持 Web、响应式 Web 和移动 Web；原生桌面与原生移动应用不在 `1.3.0` 范围。
+当前完整支持 Web、响应式 Web 和移动 Web；原生桌面与原生移动应用不在当前版本范围。
 
 ## 能力
 
@@ -60,10 +60,10 @@ python -X utf8 scripts\validate_cases.py examples
 
 ## 在 Codex 中使用
 
-将 `ui-case-design` 目录放入 Codex skills 目录：
+将 `test-case-design` 目录放入 Codex skills 目录：
 
 ```text
-%USERPROFILE%\.codex\skills\ui-case-design
+%USERPROFILE%\.codex\skills\test-case-design
 ```
 
 `SKILL.md` 负责发现、组件路由和主流程；具体覆盖包按页面实际组件读取。
@@ -120,6 +120,6 @@ python -X utf8 scripts\validate_cases.py examples
 
 ## 版本
 
-当前版本：`1.3.1`
+当前版本：`1.3.2`
 
 详细变更见 `CHANGELOG.md`。

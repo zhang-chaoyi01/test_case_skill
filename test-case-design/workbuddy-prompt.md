@@ -1,18 +1,18 @@
-# UI 用例设计 Skill · WorkBuddy 单文件版
+# 通用 UI 测试用例设计 Skill · WorkBuddy 单文件版
 
 > 本文件由 SKILL.md、references/schema.md、METHODS.md、references/data-display.md、references/file-transfer.md、references/navigation-overlay.md、references/accessibility.md、references/platform-i18n.md、SECURITY.md、RELIABILITY.md、checklists/quality.md 合并生成。
 
 ---
 
 ---
-name: ui-case-design
+name: test-case-design
 description: 根据页面需求生成可执行、可追溯的 Web 和响应式 UI 测试用例，覆盖组件状态、可访问性与相关异常；不用于纯接口、性能或专业安全测试。
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
   short-description: "生成可追溯的通用 Web UI 测试用例"
 ---
 
-# UI 用例设计 Skill
+# 通用 UI 测试用例设计 Skill
 
 > 英文字段是机器识别的正式名称；括号或表格中的中文是阅读解释。生成和校验时应保留英文原名。
 >

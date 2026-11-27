@@ -1,0 +1,6 @@
+interface:
+  display_name: "通用 UI 测试用例设计"
+  short_description: "生成可追溯且按组件风险覆盖的 Web UI 测试用例集"
+  default_prompt: "Use $test-case-design to turn this page requirement into a traceable UI coverage matrix and executable test cases."
+policy:
+  allow_implicit_invocation: true
