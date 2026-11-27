@@ -1,0 +1,125 @@
+# UI 用例设计 Skill
+
+从 Web 页面需求生成可执行、可追溯的 UI 测试用例。
+
+当前完整支持 Web、响应式 Web 和移动 Web；原生桌面与原生移动应用不在 `1.3.0` 范围。
+
+## 能力
+
+- 提取页面、字段、动作、状态、流程和需求依据
+- 使用等价类、边界值、判定表、状态迁移、场景法、错误推测和正交组合设计覆盖
+- 通过覆盖项编号把用例追溯到矩阵
+- 用“执行状态”和“依据类型”区分可执行与待确认内容
+- 按页面风险选择性补充 UI 安全与容错用例
+- 按组件加载表格、文件传输、导航/浮层、可访问性和多端/国际化覆盖包
+- 记录需求来源、后置条件和测试数据清理方式
+
+不用于纯接口、性能或专业安全测试。
+
+## 文件说明
+
+```text
+SKILL.md                         技能主说明和输出契约
+agents/openai.yaml               Codex UI 元数据
+METHODS.md                       测试设计方法操作卡
+references/schema.md             统一 UI 模型、矩阵和用例契约
+references/data-display.md       表格、列表、筛选、排序和分页
+references/file-transfer.md      上传、下载、导入和导出
+references/navigation-overlay.md 弹窗、抽屉、菜单和导航
+references/accessibility.md      键盘、焦点、读屏和视觉可访问性
+references/platform-i18n.md      多端、响应式、语言、时区和 RTL
+SECURITY.md                      按需触发的 UI 层安全测试
+RELIABILITY.md                   按需触发的异常/容错测试
+workbuddy-prompt.md              从源文件合并的单文件版
+scripts/build_workbuddy.py       重新生成单文件版
+scripts/validate_cases.py        校验矩阵、字段和覆盖追溯
+checklists/quality.md            发布和交付前检查清单
+examples/                        表单、表格、文件和抽屉验收样例
+VALIDATION.md                    历史验证和当前版本检查记录
+CHANGELOG.md                     版本记录
+LICENSE                          MIT
+```
+
+## 在 WorkBuddy 中使用
+
+如果 WorkBuddy 支持导入整个技能文件夹，导入本目录并保留所有 Markdown 文件。
+
+如果 WorkBuddy 只支持单个提示词，使用 `workbuddy-prompt.md`。不要只复制 `SKILL.md`，否则会缺少方法与按需模块。
+
+修改源文件后，在技能目录运行：
+
+```powershell
+python scripts\build_workbuddy.py
+```
+
+校验示例输出：
+
+```powershell
+python -X utf8 scripts\validate_cases.py examples
+```
+
+## 在 Codex 中使用
+
+将 `ui-case-design` 目录放入 Codex skills 目录：
+
+```text
+%USERPROFILE%\.codex\skills\ui-case-design
+```
+
+`SKILL.md` 负责发现、组件路由和主流程；具体覆盖包按页面实际组件读取。
+
+## 输出
+
+默认输出顺序：
+
+1. 需求来源
+2. UI 模型与识别组件
+3. 覆盖矩阵
+4. UI 测试用例
+5. 校验摘要
+6. 未决问题
+
+矩阵行必须包含 `id`、`method`、`target`、`description`、`required`、`required_reason`、`source_refs`、`component_id` 和方法专属字段。
+
+用例必须包含：
+
+```text
+用例标题
+执行状态
+依据类型
+覆盖项
+平台/组件
+需求来源编号
+执行方式
+重要性
+类型
+需求依据
+前置条件
+测试数据
+操作步骤
+预期结果
+后置条件
+清理方式
+生成方式
+设计人
+```
+
+只有所有关键预期和数据都由需求原文或已批准项目约定定义时，用例才能标为“可执行”。页面实现观察可用于确认现状和准备数据，但不能替代产品预期。
+
+## 设计原则
+
+- UI 与接口分开
+- 先识别组件，再按需加载覆盖包
+- 先提取模型，再建覆盖矩阵
+- 每个必覆盖项至少被一条用例引用
+- 需求没给的精确文案和阈值标“待确认”
+- 安全与容错按风险触发，不默认铺满所有页面
+- 可选字段的空值行为按需求判断
+- 修改类用例必须说明后置条件和清理方式
+- 示例不作为业务规则
+
+## 版本
+
+当前版本：`1.3.1`
+
+详细变更见 `CHANGELOG.md`。
