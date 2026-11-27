@@ -1,6 +1,6 @@
 # Test Case Skill
 
-[![Version](https://img.shields.io/badge/version-1.3.2-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v1.3.2)
+[![Version](https://img.shields.io/badge/version-1.3.3-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v1.3.3)
 [![License](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE)
 [![WorkBuddy](https://img.shields.io/badge/WorkBuddy-ready-7c3aed?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/latest)
 [![Codex](https://img.shields.io/badge/Codex-ready-111827?style=flat-square)](test-case-design/README.md)
@@ -40,7 +40,7 @@
 
 ### WorkBuddy
 
-- [下载 `test-case-design-skill-v1.3.2.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v1.3.2/test-case-design-skill-v1.3.2.zip) 并导入
+- [下载 `test-case-design-skill-v1.3.3.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v1.3.3/test-case-design-skill-v1.3.3.zip) 并导入
 - 或直接导入 `test-case-design/` 文件夹
 
 ### Codex
@@ -50,6 +50,12 @@
 ```text
 %USERPROFILE%\.codex\skills\test-case-design
 ```
+
+### 其他 Agent
+
+- 只能上传一个文件：使用 `test-case-design/agent-prompt.md`
+- 上下文较小或只支持规则文件：使用 `test-case-design/agent-prompt-lite.md`
+- 各平台接入方式见 [AGENT_COMPATIBILITY.md](test-case-design/AGENT_COMPATIBILITY.md)
 
 ## 它会产出什么
 
@@ -81,13 +87,16 @@ test-case-design/
   SECURITY.md          UI 层安全测试，按页面风险触发
   RELIABILITY.md       弱网、断网、超时、重试、重复提交
   VALIDATION.md        已验证内容与验证边界
+  agent-prompt.md      通用单文件完整版
+  agent-prompt-lite.md 小上下文精简版
+  AGENT_COMPATIBILITY.md  各 Agent 接入方式
   CHANGELOG.md         版本记录
   LICENSE              MIT
   agents/              Codex / OpenAI 技能元数据
   checklists/          交付前质量检查清单
   examples/            登录、注册、表格、上传、浮层等完整样例
   references/          UI 模型、覆盖矩阵、用例契约和组件覆盖包
-  scripts/             validate_cases.py：校验矩阵、字段和覆盖追溯
+  scripts/             build_agent_prompt.py、validate_cases.py
 
 validation/
   registration-acceptance-v1.3.0.md  历史验收输出
@@ -111,6 +120,6 @@ Validation passed: 7 file(s), 66 matrix row(s), 23 case(s).
 
 ## 版本
 
-当前版本：`1.3.2`
+当前版本：`1.3.3`
 
 变更记录见 `test-case-design/CHANGELOG.md`。

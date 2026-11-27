@@ -15,6 +15,13 @@
 | `matrix row(s)` | 覆盖矩阵行数量 |
 | `case(s)` | 测试用例数量 |
 
+## 1.3.3 Agent 接入整理
+
+- 单文件版改名为 `agent-prompt.md`
+- 新增 `agent-prompt-lite.md`
+- 新增 `AGENT_COMPATIBILITY.md`
+- 完整 skill 的生成规则、矩阵契约和校验逻辑未改变
+
 ## 1.3.2 仓库整理
 
 - 技能目录改为 `test-case-design`

@@ -2,7 +2,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "workbuddy-prompt.md"
+OUTPUT = ROOT / "agent-prompt.md"
 SOURCES = (
     "SKILL.md",
     "references/schema.md",
@@ -21,7 +21,7 @@ SOURCES = (
 def main() -> None:
     source_list = "、".join(SOURCES)
     parts = [
-        "# 通用 UI 测试用例设计 Skill · WorkBuddy 单文件版",
+        "# 通用 UI 测试用例设计 Skill · 单文件版",
         "",
         f"> 本文件由 {source_list} 合并生成。",
         "",

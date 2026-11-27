@@ -30,6 +30,10 @@ references/accessibility.md      键盘、焦点、读屏和视觉可访问性
 references/platform-i18n.md      多端、响应式、语言、时区和 RTL
 SECURITY.md                      按需触发的 UI 层安全测试
 RELIABILITY.md                   按需触发的异常/容错测试
+agent-prompt.md                  通用单文件完整版
+agent-prompt-lite.md             小上下文精简版
+AGENT_COMPATIBILITY.md           各 Agent 接入方式
+scripts/build_agent_prompt.py    生成完整单文件版
 scripts/validate_cases.py        校验矩阵、字段和覆盖追溯
 checklists/quality.md            发布和交付前检查清单
 examples/                        表单、表格、文件和抽屉验收样例
@@ -47,6 +51,12 @@ WorkBuddy 可直接导入本目录，或使用 Releases 中的压缩包。导入
 ```powershell
 python -X utf8 scripts\validate_cases.py examples
 ```
+
+## 在其他 Agent 中使用
+
+- 只能上传一个文件：使用 `agent-prompt.md`
+- 上下文较小或只支持规则文件：使用 `agent-prompt-lite.md`
+- 各平台接入方式见 `AGENT_COMPATIBILITY.md`
 
 ## 在 Codex 中使用
 
@@ -110,6 +120,6 @@ python -X utf8 scripts\validate_cases.py examples
 
 ## 版本
 
-当前版本：`1.3.2`
+当前版本：`1.3.3`
 
 详细变更见 `CHANGELOG.md`。

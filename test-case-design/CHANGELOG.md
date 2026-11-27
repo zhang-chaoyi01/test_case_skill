@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.3 - 2026-11-27
+
+- 单文件提示词由 `workbuddy-prompt.md` 改为 `agent-prompt.md`
+- 新增 `agent-prompt-lite.md`，供小上下文或规则文件型 Agent 使用
+- 新增 `AGENT_COMPATIBILITY.md`，列出各 Agent 的接入方式
+- 构建脚本改为 `build_agent_prompt.py`
+- 生成规则和用例契约不变
+
 ## 1.3.2 - 2026-11-27
 
 - 技能目录由 `ui-case-design` 改为 `test-case-design`，名称改为通用 UI 测试用例设计
