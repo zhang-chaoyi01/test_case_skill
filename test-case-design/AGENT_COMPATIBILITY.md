@@ -10,43 +10,56 @@
 
 优先用完整 skill。单文件是兼容层，不会按页面组件按需加载。
 
-## 接入方式
+## 常用 Agent
 
-| Agent / 平台 | 推荐方式 | 备注 |
+| Agent | 推荐方式 | 说明 |
 |---|---|---|
 | WorkBuddy | 导入 `test-case-design/` 文件夹或 zip | 保留目录结构和全部 Markdown 文件 |
 | Codex | 放入 `%USERPROFILE%\.codex\skills\test-case-design` | 使用 `SKILL.md` 和 `agents/openai.yaml` |
 | Claude Code | 放入 `~/.claude/skills/test-case-design` 或项目 `.claude/skills/` | 保留完整目录 |
-| 支持 Skills 的 Claude 应用 | 上传 skill 包 | 不支持时按项目知识文件处理 |
-| ChatGPT Projects / 自定义 GPT | 上传完整目录，或上传 `agent-prompt.md` 作为知识文件 | 指令中要求先读取附件再执行 |
-| Claude Projects | 上传完整目录或 `agent-prompt.md` 作为项目知识 | 优先上传完整目录 |
-| Gemini Gems | 上传 `agent-prompt.md` 或完整目录 | 以平台当前附件能力为准 |
-| Dify / Coze / FastGPT / n8n | 系统提示词 + 知识库 | 完整目录作知识库，指令指向 `SKILL.md` |
-| Cursor | `.cursor/rules` 或对话中 `@` 引用文件 | 建议用 `agent-prompt-lite.md` |
-| Cline / Roo Code | `.clinerules` 或自定义指令 | 建议用 `agent-prompt-lite.md` |
-| Windsurf | Rules / Workflows | 建议用 `agent-prompt-lite.md` |
-| GitHub Copilot Chat | `.github/copilot-instructions.md` | 有长度限制，优先用精简版 |
-| 普通聊天 Agent | 粘贴或上传 `agent-prompt.md` | 上下文不足时改用精简版 |
+| ChatGPT / Claude Projects | 上传完整目录，或使用 `agent-prompt.md` | 云端 Agent 没有本地路径，只能上传或粘贴 |
+| Cursor / Cline / Windsurf | 规则文件 + `agent-prompt-lite.md` | 通常不会自动发现 `SKILL.md` |
+| Dify / Coze | 系统提示词 + 知识库 | 云端 Agent 没有本地路径 |
 
-## 不确定时怎么接
+## 不是所有 Agent 都能用本地路径
 
-### Agent 能读取文件，但不认识 skill 包
+“命令行 Agent + 把 skill 放到目录”并不通用。需要同时满足：
 
-上传整个 `test-case-design/` 目录，然后加一句：
+1. Agent 能读取本地文件。
+2. Agent 有 skill 目录规范，或你能加一条持久指令让它先读 `SKILL.md`。
+3. 目录在 Agent 允许访问的工作区内。
+4. 上下文足够容纳读取的内容。
 
-```text
-按 SKILL.md 执行。根据页面实际组件，读取对应的 references/ 文件。
-```
+### 有 skill 目录规范
 
-### Agent 只能上传一个文件
-
-上传或粘贴：
+例如 WorkBuddy、Codex、Claude Code：
 
 ```text
-agent-prompt.md
+把 test-case-design/ 放到对应 skills 目录，Agent 会自动发现。
 ```
 
-### Agent 只能写系统提示词或规则文件
+### 能读文件，但没有 skill 目录
+
+例如 Cursor、Cline、Windsurf，或项目内的普通编码 Agent：
+
+```text
+在规则文件或 AGENTS.md 中写：
+开始任务前，先读取 test-case-design/SKILL.md；
+按页面组件读取对应的 references/ 文件；
+不要凭记忆生成用例。
+```
+
+如果 Agent 只能读当前项目，把 skill 放进项目目录，不要放在用户主目录。
+
+### 云端 Agent，不能读本地路径
+
+ChatGPT、Claude Projects、Dify、Coze 等：
+
+```text
+上传完整目录，或上传 agent-prompt.md。
+```
+
+### 只能写系统提示词或规则文件
 
 使用：
 
