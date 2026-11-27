@@ -1,7 +1,7 @@
 # Test Case Skill
 
 [![Version](https://img.shields.io/badge/version-1.3.2-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v1.3.2)
-[![License](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](test-case-design/LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE)
 [![WorkBuddy](https://img.shields.io/badge/WorkBuddy-ready-7c3aed?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/latest)
 [![Codex](https://img.shields.io/badge/Codex-ready-111827?style=flat-square)](test-case-design/README.md)
 
