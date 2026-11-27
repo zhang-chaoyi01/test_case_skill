@@ -193,6 +193,16 @@ def validate_file(path: Path) -> tuple[int, int, list[str]]:
     covered_ids: set[str] = set()
     cases = parse_cases(text)
 
+    if "用例标题：" in text:
+        errors.append("检测到旧字段“用例标题”，1.3.4 起须改为“用例描述”")
+    if "用例描述：" in text and not cases:
+        errors.append(
+            "存在“用例描述：”字段但未解析到用例："
+            "用例必须放在 ```text 或 ```markdown 代码块中"
+        )
+    if not matrix_rows and not cases:
+        errors.append("文件中没有可解析的覆盖矩阵或用例")
+
     if cases and not matrix_rows:
         errors.append("存在用例但没有可解析的覆盖矩阵")
     if cases and not source_ids:
@@ -267,6 +277,11 @@ def main() -> int:
         help="Markdown files or directories. Defaults to examples.",
     )
     args = parser.parse_args()
+
+    missing = [raw for raw in args.paths if not Path(raw).exists()]
+    if missing:
+        print("输入路径不存在：" + ", ".join(missing), file=sys.stderr)
+        return 1
 
     files = discover(args.paths)
     if not files:

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.5 - 2026-11-28
+
+- 补齐 WorkBuddy 平台上传必需的 frontmatter 字段：`agent_created`、`version`、`display_name`、`display_name_en`、`description_zh`、`description_en`
+- 用例校验脚本拒绝旧字段 `用例标题`、未放入代码块的 `用例描述` 和无矩阵无用例的空文件，避免 0 条用例静默通过
+- 用例校验脚本对不存在的输入路径给出干净报错，不再抛 Python 栈
+
 ## 1.3.4 - 2026-11-27
 
 - 用例字段 `用例标题` 改为 `用例描述`

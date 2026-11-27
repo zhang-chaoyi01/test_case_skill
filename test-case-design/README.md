@@ -122,6 +122,6 @@ python -X utf8 scripts\validate_cases.py examples
 
 ## 版本
 
-当前版本：`1.3.4`
+当前版本：`1.3.5`
 
 详细变更见 `CHANGELOG.md`。

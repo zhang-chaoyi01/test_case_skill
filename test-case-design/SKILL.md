@@ -1,8 +1,14 @@
 ---
 name: test-case-design
 description: 根据页面需求生成可执行、可追溯的 Web 和响应式 UI 测试用例，覆盖组件状态、可访问性与相关异常；不用于纯接口、性能或专业安全测试。
+agent_created: true
+version: "1.3.5"
+display_name: "通用 UI 测试用例设计"
+display_name_en: "General UI Test Case Designer"
+description_zh: "根据页面需求生成可执行、可追溯的 Web 和响应式 UI 测试用例"
+description_en: "Generate executable and traceable Web and responsive UI test cases from page requirements"
 metadata:
-  version: "1.3.4"
+  version: "1.3.5"
   short-description: "生成可追溯的通用 Web UI 测试用例"
 ---
 
@@ -10,7 +16,7 @@ metadata:
 
 > 英文字段是机器识别的正式名称；括号或表格中的中文是阅读解释。生成和校验时应保留英文原名。
 >
-> 文件开头的 frontmatter（前置元数据）字段含义：`name`（技能名称）、`description`（技能描述）、`metadata`（元数据）、`version`（版本）、`short-description`（简短说明）。
+> 文件开头的 frontmatter（前置元数据）字段含义：`name`（技能名称）、`description`（技能描述）、`agent_created`（是否由 Agent 创建）、`version`（版本）、`display_name`（中文展示名）、`display_name_en`（英文展示名）、`description_zh`（中文描述）、`description_en`（英文描述）、`metadata`（元数据）、`short-description`（简短说明）。
 
 ## 目标
 
