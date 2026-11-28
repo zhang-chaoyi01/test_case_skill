@@ -187,7 +187,7 @@ python scripts/validate_cases.py --mode concise <用例文件>
 python scripts/validate_cases.py --mode full <完整文件>
 ```
 
-含义：运行用例校验脚本；`concise` 只校验用例字段，`full` 同时校验矩阵、来源和覆盖缺口。
+含义：运行用例校验脚本；`concise` 只校验用例字段，`full` 同时校验矩阵、来源和覆盖缺口。脚本只存在于源码仓库，发布 zip 不包含。
 
 覆盖缺口不能静默遗漏；完整模式下无法补齐时，在矩阵、校验摘要和未决问题中标“覆盖缺口，待确认”。
 

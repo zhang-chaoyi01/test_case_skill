@@ -10,6 +10,7 @@
 - `validate_cases.py` 支持 `--mode auto/concise/full`
 - `examples` 迁移到完整模式当前字段，移除历史旧字段样例
 - 全仓库清理旧字段说明，WorkBuddy / 豆包上传契约保持完整
+- 发布 zip 只保留 Agent 使用文件，不包含 `scripts/` 和 `VALIDATION.md`
 
 ## 1.3.6 - 2026-11-28
 

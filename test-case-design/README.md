@@ -34,11 +34,12 @@ RELIABILITY.md                   按需触发的异常/容错测试
 agent-prompt.md                  通用单文件完整版
 agent-prompt-lite.md             小上下文精简版
 AGENT_COMPATIBILITY.md           各 Agent 接入方式
-scripts/build_agent_prompt.py    生成完整单文件版
-scripts/validate_cases.py        校验矩阵、字段和覆盖追溯
+scripts/build_agent_prompt.py    生成完整单文件版（仅源码仓库）
+scripts/validate_cases.py        校验矩阵、字段和覆盖追溯（仅源码仓库）
+scripts/package_release.py       生成不含脚本和验证记录的发布 zip（仅源码仓库）
 checklists/quality.md            发布和交付前检查清单
 examples/                        表单、表格、文件和抽屉验收样例
-VALIDATION.md                    历史验证和当前版本检查记录
+VALIDATION.md                    当前版本验证摘要（仅源码仓库）
 CHANGELOG.md                     版本记录
 LICENSE                          MIT
 ```
@@ -135,7 +136,7 @@ python -X utf8 scripts\validate_cases.py examples
 
 ## 运行依赖
 
-生成用例不依赖 Python。`scripts/validate_cases.py` 和 `scripts/build_agent_prompt.py` 需要 Python 3.10+，只使用标准库。没有 Python 时仍可生成用例，但需要按 `checklists/quality.md` 人工自查字段和覆盖。
+生成用例不依赖 Python。`scripts/validate_cases.py` 和 `scripts/build_agent_prompt.py` 需要 Python 3.10+，只使用标准库。发布 zip 不包含 `scripts/` 和 `VALIDATION.md`。没有 Python 时仍可生成用例，但需要按 `checklists/quality.md` 人工自查字段和覆盖。
 
 ## 版本
 

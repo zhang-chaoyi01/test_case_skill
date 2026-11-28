@@ -166,7 +166,7 @@ test-case-design/
   METHODS.md           7 种测试设计方法操作卡
   SECURITY.md          UI 层安全测试，按页面风险触发
   RELIABILITY.md       弱网、断网、超时、重试、重复提交
-  VALIDATION.md        已验证内容与验证边界
+  VALIDATION.md        当前版本验证摘要（仅源码仓库）
   agent-prompt.md      通用单文件完整版
   agent-prompt-lite.md 小上下文精简版
   AGENT_COMPATIBILITY.md  各 Agent 接入方式
@@ -176,22 +176,23 @@ test-case-design/
   checklists/          交付前质量检查清单
   examples/            完整模式示例
   references/          UI 模型、覆盖矩阵、用例契约和组件覆盖包
-  scripts/             build_agent_prompt.py、validate_cases.py
-
-validation/
-  registration-acceptance-v1.3.0.md  历史验收输出
+  scripts/             build_agent_prompt.py、validate_cases.py、package_release.py（仅源码仓库）
 ```
+
+发布 zip 只包含 Agent 使用所需文件，不包含 `scripts/` 和 `VALIDATION.md`。
 
 ## 运行依赖
 
 生成用例本身不依赖脚本。WorkBuddy、豆包、Codex 导入 skill 后即可使用。
 
-仓库里的两个脚本需要 Python 3.10+，只使用标准库：
+源码仓库里的两个脚本需要 Python 3.10+，只使用标准库：
 
 ```text
 scripts/validate_cases.py      校验用例字段、矩阵和覆盖
 scripts/build_agent_prompt.py  维护者重新生成单文件提示词
 ```
+
+发布 zip 不包含 `scripts/` 和 `VALIDATION.md`。
 
 没有 Python 也可以生成用例，但会失去自动校验：
 
