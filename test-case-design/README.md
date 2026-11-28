@@ -21,12 +21,10 @@
 
 ```text
 SKILL.md                         技能主说明和输出契约
-agents/openai.yaml               Codex UI 元数据
 agent-prompt.md                  通用单文件完整版
 agent-prompt-lite.md             小上下文精简版
-assets/                          输入表格和用例模板
+assets/                          输出模板与注册页完整/精简示例
 checklists/quality.md            发布和交付前检查清单
-examples/                        表单、表格、文件和抽屉验收样例
 references/
   README.md                      覆盖包索引与跨包组合规则
   SCHEMA.md                      统一 UI 模型、矩阵和用例契约
@@ -43,12 +41,12 @@ LICENSE                          MIT
 
 ## 在 WorkBuddy 中使用
 
-WorkBuddy 可直接导入本目录，或使用 Releases 中的压缩包。导入时保留目录结构和全部 Markdown 文件。
+WorkBuddy 可直接导入本目录，或使用 Releases 中的压缩包。导入时保留目录结构和模板文件。
 
 校验示例输出：
 
 ```powershell
-python -X utf8 scripts\validate_cases.py examples
+python -X utf8 scripts\validate_cases.py assets\registration-form-example.md
 ```
 
 ## 在其他 Agent 中使用
@@ -140,6 +138,6 @@ python -X utf8 scripts\validate_cases.py examples
 
 ## 版本
 
-当前版本：`1.4.0`（正式版）
+当前版本：`2.0.0`（正式版）
 
 详细变更见 `CHANGELOG.md`。

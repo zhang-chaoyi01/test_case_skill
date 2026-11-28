@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 - 2026-11-28 · 正式版
 
 - 完整模式移除 `状态与依据` 字段，字段数从 12 调整为 11
 - 待确认状态统一由标题 `[待确认]` 表达
@@ -8,11 +8,12 @@
 - 校验脚本不再要求完整模式 `状态与依据`
 - 增加覆盖门禁：需求、组件最小必测和 required 行必须有覆盖
 - 增加用例组织规则：多页面按用户旅程组织，单页面按实际操作顺序组织
-- 发布 zip 改为包含 scripts、VALIDATION、assets 和 references 全部文件
-- 新增 `assets/` 输入表格、用例表格和单条用例模板
+- 发布包包含 `scripts/`、`assets/` 和 `references/`
+- `assets/` 只保留注册页完整/精简模板和同名 XLSX 表格
+- 删除 `agents/`、`examples/`、需求表格模板和单条用例模板
 - 删除 VALIDATION、AGENT_COMPATIBILITY 和 2 个重复样例
 - references 收敛为扁平文件 + packs 子目录
-- 契约和专项文档归入 `references/`，按 methods、packs、security、reliability、validation、compatibility 分目录
+- 契约和专项文档归入 `references/`，按 methods、packs 和专项文件组织
 - 5 个覆盖包补充「最小必测 / 补充项 / 示例矩阵行」
 - `file-transfer` 补充导入、导出覆盖
 - 新增 `references/README.md`，定义覆盖包索引和跨包组合规则

@@ -1,6 +1,6 @@
 # Test Case Skill
 
-[![Version](https://img.shields.io/badge/version-1.4.0-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v1.4.0)
+[![Version](https://img.shields.io/badge/version-2.0.0-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v2.0.0)
 [![License](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE)
 [![WorkBuddy](https://img.shields.io/badge/WorkBuddy-ready-7c3aed?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/latest)
 [![Codex](https://img.shields.io/badge/Codex-ready-111827?style=flat-square)](test-case-design/README.md)
@@ -126,7 +126,7 @@ UI 模型：注册页、用户名、密码、确认密码、协议、按钮、�
 
 ### WorkBuddy
 
-- [下载 `test-case-design-skill-v1.4.0.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v1.4.0/test-case-design-skill-v1.4.0.zip) 并导入
+- [下载 `test-case-design-skill-v2.0.0.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v2.0.0/test-case-design-skill-v2.0.0.zip) 并导入
 - 或直接导入 `test-case-design/` 文件夹
 
 ### Codex
@@ -148,13 +148,7 @@ UI 模型：注册页、用户名、密码、确认密码、协议、按钮、�
 
 ## 先看样例
 
-示例目录使用完整输出，便于展示追溯关系：
-
-- [注册表单](test-case-design/examples/registration-form.md)
-- [数据表格](test-case-design/examples/data-table.md)
-- [文件上传](test-case-design/examples/file-upload.md)
-- [弹窗与抽屉](test-case-design/examples/modal-navigation.md)
-- [可访问性与响应式](test-case-design/examples/accessibility-responsive.md)
+[注册页用例模板](test-case-design/assets/registration-form-example.md) 同时展示完整输出、精简输出，以及需求来源、覆盖矩阵和用例的追溯关系。
 
 ## 目录
 
@@ -165,10 +159,8 @@ test-case-design/
   agent-prompt-lite.md 小上下文精简版
   CHANGELOG.md         版本记录
   LICENSE              MIT
-  agents/              Codex / OpenAI 技能元数据
-  assets/              输入表格和用例模板
+  assets/              输出模板与注册页完整/精简示例
   checklists/          交付前质量检查清单
-  examples/            完整输出示例
   references/
     README.md          覆盖包索引与组合规则
     SCHEMA.md          UI 模型、覆盖矩阵和用例契约
@@ -182,7 +174,7 @@ test-case-design/
 ## 已验证
 
 ```text
-Validation passed: 7 file(s), 66 matrix row(s), 23 case(s).
+Validation passed: 1 file(s), 4 matrix row(s), 4 case(s).
 ```
 
 - 精简输出只校验 8 个用例字段
@@ -197,6 +189,6 @@ Validation passed: 7 file(s), 66 matrix row(s), 23 case(s).
 
 ## 版本
 
-当前版本：`1.4.0`（正式版）
+当前版本：`2.0.0`（正式版）
 
 变更记录见 `test-case-design/CHANGELOG.md`。

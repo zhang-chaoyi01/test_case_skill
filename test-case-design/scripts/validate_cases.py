@@ -335,8 +335,8 @@ def main() -> int:
     parser.add_argument(
         "paths",
         nargs="*",
-        default=["examples"],
-        help="Markdown files or directories. Defaults to examples.",
+        default=["assets/registration-form-example.md"],
+        help="Markdown files or directories. Defaults to the registration example.",
     )
     parser.add_argument(
         "--mode",
