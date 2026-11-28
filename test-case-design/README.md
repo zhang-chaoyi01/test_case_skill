@@ -133,10 +133,6 @@ python -X utf8 scripts\validate_cases.py examples
 - 修改类用例必须在 `后置与清理` 中说明变化和清理方式
 - 示例不作为业务规则
 
-## 运行依赖
-
-生成用例不依赖 Python。`scripts/validate_cases.py` 和 `scripts/build_agent_prompt.py` 需要 Python 3.10+，只使用标准库。发布 zip 不包含 `scripts/` 和 `VALIDATION.md`。没有 Python 时仍可生成用例，但需要按 `checklists/quality.md` 人工自查字段和覆盖。
-
 ## 版本
 
 当前版本：`1.4.0`（正式版）

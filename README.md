@@ -180,28 +180,6 @@ test-case-design/
 
 发布 zip 只包含 Agent 使用所需文件，不包含 `scripts/` 和 `VALIDATION.md`。
 
-## 运行依赖
-
-生成用例本身不依赖脚本。WorkBuddy、豆包、Codex 导入 skill 后即可使用。
-
-源码仓库里的两个脚本需要 Python 3.10+，只使用标准库：
-
-```text
-scripts/validate_cases.py      校验用例字段、矩阵和覆盖
-scripts/build_agent_prompt.py  维护者重新生成单文件提示词
-```
-
-发布 zip 不包含 `scripts/` 和 `VALIDATION.md`。
-
-没有 Python 也可以生成用例，但会失去自动校验：
-
-- 不检查字段是否齐全
-- 不检查覆盖矩阵是否有缺口
-- 不检查旧字段、空文件和格式错误
-- 需要按 `checklists/quality.md` 人工自查
-
-建议：生成可以用任何 Agent；正式交付前，在有 Python 的机器上跑一次校验。
-
 ## 已验证
 
 ```text
