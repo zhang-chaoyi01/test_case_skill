@@ -1,76 +1,45 @@
-# Test Case Skill
+# 🚀 Test Case Skill：告别 AI“流水账”用例，让大模型像资深架构师一样思考
 
-[![Version](https://img.shields.io/badge/version-2.0.1-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v2.0.1)
+用 AI 生成测试用例，你是否也经常遇到这些崩溃瞬间：**漏测关键边界、忽略异常分支、甚至凭空捏造需求里根本没有的规则？**
+
+这个 Skill 专治各种“AI 幻觉”与“无效堆量”。它不仅能把你一句话需求变成**可直接执行的结构化用例**，更在底层内置了严谨的**“覆盖矩阵”**与**“需求追溯链”**。
+
+无论你是要极简交付，还是应对严苛的测试评审，它都能让你用**最少的时间**，产出经得起推敲的高质量用例。
+
+> “不要只让 AI 替你打字，要让 AI 替你把关。”
+
+[![Version](https://img.shields.io/badge/version-2.0.2-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v2.0.2)
 [![License](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE)
 [![WorkBuddy](https://img.shields.io/badge/WorkBuddy-ready-7c3aed?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/latest)
 [![Codex](https://img.shields.io/badge/Codex-ready-111827?style=flat-square)](test-case-design/README.md)
 
-> 把页面需求，变成能直接执行、也能按需追溯的 UI 测试用例。
+(支持 Web、响应式及移动 Web 端；纯接口与性能测试请另寻他路)
 
-默认只给你一份干净的用例清单；需要评审、审计或追溯时，再加一句“完整输出”。
-
-支持 Web、响应式 Web、移动 Web。纯接口、性能、专业安全测试不在范围内。
-
-## 生成方式与两种输出
-
-### 精简输出：默认
-
-只输出：
+## 目录
 
 ```text
-用例
-极简摘要
-未决问题
+test-case-design/
+  SKILL.md             技能主说明：输入、流程、输出模式
+  agent-prompt.md      通用单文件完整版
+  agent-prompt-lite.md 小上下文精简版
+  CHANGELOG.md         版本记录
+  LICENSE              MIT
+  assets/              输出模板与注册页精简/完整示例
+  references/
+    README.md          覆盖包索引与组合规则
+    SCHEMA.md          UI 模型、覆盖矩阵和用例契约
+    METHODS.md         测试设计方法
+    SECURITY.md        UI 层安全测试
+    RELIABILITY.md     弱网、断网、超时、重试
+    packs/             组件覆盖包
+  scripts/             build_agent_prompt.py、validate_cases.py、package_release.py
 ```
 
-每条用例 8 个字段：
+## 两种输出
 
-```text
-用例描述
-用例性质
-优先级
-前置条件
-测试数据
-操作步骤
-预期结果
-后置与清理
-```
+默认使用精简输出；需要评审、审计或追溯时，再说“完整输出”。
 
-适合：
-
-- 喂给 AI 转自动化脚本
-
-### 完整输出：按需
-
-在精简输出基础上，额外输出：
-
-```text
-需求来源
-UI 模型
-覆盖矩阵
-完整摘要
-```
-
-每条用例再增加 3 个字段：
-
-```text
-覆盖项
-需求来源
-对象
-```
-
-适合：
-
-- 正式评审
-- 覆盖审计
-- 需求到用例的追溯
-- 对外交付测试设计
-
-不知道怎么选时：**直接用默认精简输出。** 需要追溯时再说“完整输出”。
-
-## 它会产出什么
-
-### 默认：一份能直接执行的用例清单
+### 精简输出示例
 
 ```text
 ### TC-001
@@ -83,16 +52,45 @@ UI 模型
 操作步骤：1. 填写四项  2. 勾选协议  3. 点击“注册”
 预期结果：1. 注册成功  2. 进入工作台首页并保持登录
 后置与清理：创建账号 qa_new_001；测试后删除账号或重置数据
+
+极简摘要：
+用例总数：1；可执行：1；待确认：0；正例：1；反例：0
+未决问题：无
 ```
 
-### 完整输出：再给一套追溯材料
+### 完整输出示例
+
+完整输出在精简用例前增加需求来源、UI 模型、覆盖矩阵，在用例末尾增加覆盖项、需求来源、对象。
 
 ```text
-需求来源：可引用的 R 编号
-UI 模型：注册页、用户名、密码、确认密码、协议、按钮、错误提示、Toast
-覆盖矩阵：边界值、判定表、状态迁移、异常与安全风险
-用例：每条带覆盖项、需求来源、对象
-摘要：需求来源、组件、覆盖缺口、正例/反例
+需求来源：
+R04：提交注册：成功进入首页；失败停留并提示。
+
+UI 模型：
+注册页、用户名、密码、确认密码、同意协议、提交按钮、错误提示
+
+覆盖矩阵：
+| 覆盖项编号 | 方法 | 目标 | 说明 | 是否必测 | 必测原因 | 需求来源 | 组件编号 | 方法专属字段 |
+|---|---|---|---|---|---|---|---|---|
+| reg-submit-success | 场景法 | 注册流程 | 所有字段合法且勾选协议后提交 | true | 明确需求 | R04 | registration-flow | 流程类型：主流程 |
+
+### TC-001
+
+用例描述：[注册页] 输入合法用户名、密码和确认密码并勾选协议后点击“注册”，注册成功并进入工作台首页。
+用例性质：正例
+优先级：P0
+前置条件：1. 注册页可正常打开  2. 用户名 qa_new_001 未被注册
+测试数据：用户名 qa_new_001；密码 Abc123!；确认密码 Abc123!；同意协议勾选
+操作步骤：1. 填写四项  2. 勾选协议  3. 点击“注册”
+预期结果：1. 注册成功  2. 进入工作台首页并保持登录
+后置与清理：创建账号 qa_new_001；测试后删除账号或重置数据
+覆盖项：reg-submit-success
+需求来源：R04
+对象：Web / 注册流程
+
+完整摘要：
+需求来源：1；覆盖矩阵：1；必覆盖项：1；覆盖缺口：0
+未决问题：无
 ```
 
 ## 适合这些场景
@@ -126,7 +124,7 @@ UI 模型：注册页、用户名、密码、确认密码、协议、按钮、�
 
 ### WorkBuddy
 
-- [下载 `test-case-design-skill-v2.0.1.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v2.0.1/test-case-design-skill-v2.0.1.zip) 并导入
+- [下载 `test-case-design-skill-v2.0.2.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v2.0.2/test-case-design-skill-v2.0.2.zip) 并导入
 - 或直接导入 `test-case-design/` 文件夹
 
 ### Codex
@@ -148,27 +146,7 @@ UI 模型：注册页、用户名、密码、确认密码、协议、按钮、�
 
 ## 先看样例
 
-[注册页用例模板](test-case-design/assets/registration-form-example.md) 同时展示完整输出、精简输出，以及需求来源、覆盖矩阵和用例的追溯关系。
-
-## 目录
-
-```text
-test-case-design/
-  SKILL.md             技能主说明：输入、流程、输出模式
-  agent-prompt.md      通用单文件完整版
-  agent-prompt-lite.md 小上下文精简版
-  CHANGELOG.md         版本记录
-  LICENSE              MIT
-  assets/              输出模板与注册页完整/精简示例
-  references/
-    README.md          覆盖包索引与组合规则
-    SCHEMA.md          UI 模型、覆盖矩阵和用例契约
-    METHODS.md         测试设计方法
-    SECURITY.md        UI 层安全测试
-    RELIABILITY.md     弱网、断网、超时、重试
-    packs/             组件覆盖包
-  scripts/             build_agent_prompt.py、validate_cases.py、package_release.py
-```
+[注册页用例模板](test-case-design/assets/registration-form-example.md) 同时展示精简输出、完整输出，以及需求来源、覆盖矩阵和用例的追溯关系。
 
 ## 已验证
 
@@ -188,6 +166,6 @@ Validation passed: 1 file(s), 4 matrix row(s), 4 case(s).
 
 ## 版本
 
-当前版本：`2.0.1`（正式版）
+当前版本：`2.0.2`（正式版）
 
 变更记录见 `test-case-design/CHANGELOG.md`。

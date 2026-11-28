@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.2 - 2026-11-28 · 正式版
+
+- README 开头改写，突出 AI 幻觉、覆盖矩阵和需求追溯链
+- README 目录前置，合并两种输出示例
+- 注册页模板改为先精简、后完整
+
 ## 2.0.1 - 2026-11-28 · 正式版
 
 - 删除 `checklists/quality.md`，细项并入 `SKILL.md`、`SCHEMA.md` 和 `METHODS.md`
