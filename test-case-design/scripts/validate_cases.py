@@ -342,7 +342,7 @@ def main() -> int:
         "--mode",
         choices=("auto", "concise", "full"),
         default="auto",
-        help="Validation mode. auto detects full when a matrix/source table exists.",
+        help="Validation mode. concise checks fields only; full checks fields, matrix and coverage.",
     )
     args = parser.parse_args()
 

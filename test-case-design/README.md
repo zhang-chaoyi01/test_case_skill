@@ -74,15 +74,17 @@ python -X utf8 scripts\validate_cases.py examples
 
 ## 输出
 
-默认使用精简模式。
+生成阶段始终建立完整需求来源、UI 模型和覆盖矩阵；输出阶段才选择精简或完整。
 
-精简模式只输出：
+默认使用精简输出。
+
+精简输出只输出：
 
 1. UI 测试用例
 2. 极简摘要
 3. 未决问题
 
-完整模式输出：
+完整输出：
 
 1. 需求来源
 2. UI 模型与识别组件
@@ -91,9 +93,9 @@ python -X utf8 scripts\validate_cases.py examples
 5. 完整摘要
 6. 未决问题
 
-矩阵行必须包含 `id`、`method`、`target`、`description`、`required`、`required_reason`、`source_refs`、`component_id` 和方法专属字段；仅完整模式输出。
+矩阵行必须包含 `id`、`method`、`target`、`description`、`required`、`required_reason`、`source_refs`、`component_id` 和方法专属字段；仅完整输出展示。
 
-精简模式用例字段：
+精简输出用例字段：
 
 ```text
 用例描述
@@ -106,7 +108,7 @@ python -X utf8 scripts\validate_cases.py examples
 后置与清理
 ```
 
-完整模式在上述字段后追加：
+完整输出在上述字段后追加：
 
 ```text
 覆盖项
@@ -118,7 +120,7 @@ python -X utf8 scripts\validate_cases.py examples
 
 测试类型、平台、生成方式、设计人写在文档开头，不逐条重复。
 
-精简模式默认用例可执行；完整模式只有关键预期和数据都有依据时，用例才能标为“可执行”。页面实现观察可用于确认现状和准备数据，但不能替代产品预期。
+精简输出默认用例可执行；完整输出只有关键预期和数据都有依据时，用例才能标为“可执行”。页面实现观察可用于确认现状和准备数据，但不能替代产品预期。
 
 `用例描述` 用完整中文句子写清“页面 + 条件 + 操作 + 可观察结果”，使用逗号、句号，不要只写功能名或短语。
 
