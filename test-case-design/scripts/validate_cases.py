@@ -61,7 +61,6 @@ CONCISE_CASE_FIELDS = (
     "后置与清理",
 )
 FULL_CASE_FIELDS = CONCISE_CASE_FIELDS + (
-    "状态与依据",
     "覆盖项",
     "需求来源",
     "对象",
@@ -164,13 +163,18 @@ def parse_matrix(text: str) -> tuple[list[MatrixRow], list[str]]:
     return rows, errors
 
 
-def parse_cases(text: str) -> list[tuple[int, str]]:
-    cases: list[tuple[int, str]] = []
+def parse_cases(text: str) -> list[tuple[int, str, str]]:
+    cases: list[tuple[int, str, str]] = []
     for match in re.finditer(r"```(?:text|markdown)\s*\n(.*?)```", text, re.S):
         body = match.group(1)
         if "用例描述：" in body:
             line_number = text[: match.start()].count("\n") + 1
-            cases.append((line_number, body))
+            heading = ""
+            for line in reversed(text[: match.start()].splitlines()):
+                if line.startswith("### "):
+                    heading = line[4:].strip()
+                    break
+            cases.append((line_number, heading, body))
     return cases
 
 
@@ -236,7 +240,7 @@ def validate_file(path: Path, requested_mode: str = "auto") -> tuple[int, int, l
                         f"矩阵 {row.id}：引用了未定义来源 {source_id}"
                     )
 
-    for line_number, body in cases:
+    for line_number, _heading, body in cases:
         case_label = f"第 {line_number} 行用例"
         is_old = bool(re.search(r"(?m)^执行状态：", body))
         is_full = mode == "full"
@@ -272,26 +276,13 @@ def validate_file(path: Path, requested_mode: str = "auto") -> tuple[int, int, l
             source_field = "需求来源编号"
             required_fields = ("平台/组件", "后置条件", "清理方式")
         elif is_full:
-            status_raw = field_value(body, "状态与依据")
-            if status_raw in {"可执行-需求原文", "可执行-项目约定"}:
-                status = "可执行"
-            elif status_raw == "待确认":
-                status = "待确认"
-            else:
-                status = ""
-                errors.append(f"{case_label}：无效状态与依据 {status_raw!r}")
-
             coverage_field = "覆盖项"
             source_field = "需求来源"
             required_fields = ("对象", "后置与清理")
         else:
-            status = "可执行"
             coverage_field = None
             source_field = None
             required_fields = ("后置与清理",)
-
-        if is_full and status == "可执行" and "待确认" in body:
-            errors.append(f"{case_label}：可执行用例仍包含“待确认”")
 
         if is_full:
             coverage_ids = parse_ids(field_value(body, coverage_field))
