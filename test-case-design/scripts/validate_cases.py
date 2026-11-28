@@ -29,7 +29,7 @@ METHOD_FIELDS = {
     "安全测试": ("attack_type",),
     "异常/容错": ("failure_type",),
 }
-CASE_FIELDS = (
+OLD_CASE_FIELDS = (
     "用例描述",
     "执行状态",
     "依据类型",
@@ -49,6 +49,22 @@ CASE_FIELDS = (
     "生成方式",
     "设计人",
 )
+NEW_CASE_FIELDS = (
+    "用例描述",
+    "用例性质",
+    "优先级",
+    "前置条件",
+    "测试数据",
+    "操作步骤",
+    "预期结果",
+    "后置与清理",
+    "状态与依据",
+    "覆盖项",
+    "需求来源",
+    "对象",
+    "自动化状态",
+)
+CASE_FIELDS = OLD_CASE_FIELDS
 
 
 @dataclass(frozen=True)
@@ -217,19 +233,52 @@ def validate_file(path: Path) -> tuple[int, int, list[str]]:
 
     for line_number, body in cases:
         case_label = f"第 {line_number} 行用例"
-        for field in CASE_FIELDS:
+        is_new = bool(re.search(r"(?m)^用例性质：", body))
+        fields = NEW_CASE_FIELDS if is_new else OLD_CASE_FIELDS
+        for field in fields:
             if not re.search(rf"(?m)^{re.escape(field)}：", body):
                 errors.append(f"{case_label}：缺少字段 {field}")
 
-        status = field_value(body, "执行状态")
-        if status not in {"可执行", "待确认"}:
-            errors.append(f"{case_label}：无效执行状态 {status!r}")
-        if field_value(body, "类型") != "UI":
-            errors.append(f"{case_label}：类型必须是 UI")
+        if is_new:
+            nature = field_value(body, "用例性质")
+            if nature not in {"正例", "反例"}:
+                errors.append(f"{case_label}：无效用例性质 {nature!r}")
+
+            priority = field_value(body, "优先级")
+            if priority not in {"P0", "P1", "P2"}:
+                errors.append(f"{case_label}：无效优先级 {priority!r}")
+
+            status_raw = field_value(body, "状态与依据")
+            if status_raw.startswith("可执行-"):
+                status = "可执行"
+            elif status_raw == "待确认":
+                status = "待确认"
+            else:
+                status = ""
+                errors.append(f"{case_label}：无效状态与依据 {status_raw!r}")
+
+            auto_status = field_value(body, "自动化状态")
+            if auto_status not in {"可自动化", "半自动", "人工"}:
+                errors.append(f"{case_label}：无效自动化状态 {auto_status!r}")
+
+            coverage_field = "覆盖项"
+            source_field = "需求来源"
+            required_fields = ("对象", "后置与清理")
+        else:
+            status = field_value(body, "执行状态")
+            if status not in {"可执行", "待确认"}:
+                errors.append(f"{case_label}：无效执行状态 {status!r}")
+            if field_value(body, "类型") != "UI":
+                errors.append(f"{case_label}：类型必须是 UI")
+
+            coverage_field = "覆盖项（coverage_ids）"
+            source_field = "需求来源编号"
+            required_fields = ("平台/组件", "后置条件", "清理方式")
+
         if status == "可执行" and "待确认" in body:
             errors.append(f"{case_label}：可执行用例仍包含“待确认”")
 
-        coverage_ids = parse_ids(field_value(body, "覆盖项（coverage_ids）"))
+        coverage_ids = parse_ids(field_value(body, coverage_field))
         if not coverage_ids:
             errors.append(f"{case_label}：覆盖项为空")
         covered_ids.update(coverage_ids)
@@ -237,7 +286,7 @@ def validate_file(path: Path) -> tuple[int, int, list[str]]:
             if coverage_id not in matrix_ids:
                 errors.append(f"{case_label}：未定义覆盖项 {coverage_id}")
 
-        source_refs = field_value(body, "需求来源编号")
+        source_refs = field_value(body, source_field)
         tokens = source_tokens(source_refs)
         if not tokens:
             errors.append(f"{case_label}：缺少有效 R 编号")
@@ -245,7 +294,7 @@ def validate_file(path: Path) -> tuple[int, int, list[str]]:
             if source_id not in source_ids:
                 errors.append(f"{case_label}：引用了未定义来源 {source_id}")
 
-        for field in ("平台/组件", "后置条件", "清理方式"):
+        for field in required_fields:
             if not field_value(body, field):
                 errors.append(f"{case_label}：{field} 不能为空")
 
