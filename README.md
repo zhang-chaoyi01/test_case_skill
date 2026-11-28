@@ -1,6 +1,6 @@
 # Test Case Skill
 
-[![Version](https://img.shields.io/badge/version-1.3.6-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v1.3.6)
+[![Version](https://img.shields.io/badge/version-1.4.0-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v1.4.0)
 [![License](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE)
 [![WorkBuddy](https://img.shields.io/badge/WorkBuddy-ready-7c3aed?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/latest)
 [![Codex](https://img.shields.io/badge/Codex-ready-111827?style=flat-square)](test-case-design/README.md)
@@ -40,7 +40,7 @@
 
 ### WorkBuddy
 
-- [下载 `test-case-design-skill-v1.3.6.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v1.3.6/test-case-design-skill-v1.3.6.zip) 并导入
+- [下载 `test-case-design-skill-v1.4.0.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v1.4.0/test-case-design-skill-v1.4.0.zip) 并导入
 - 或直接导入 `test-case-design/` 文件夹
 
 ### Codex
@@ -53,7 +53,7 @@
 
 ### 其他 Agent
 
-- 豆包 / 豆包工作：选择「上传技能」，上传 Releases 中的 `test-case-design-skill-v1.3.6.zip`
+- 豆包 / 豆包工作：选择「上传技能」，上传 Releases 中的 `test-case-design-skill-v1.4.0.zip`
 - 只能上传一个文件：使用 `test-case-design/agent-prompt.md`
 - 上下文较小或只支持规则文件：使用 `test-case-design/agent-prompt-lite.md`
 - 各平台接入方式见 [AGENT_COMPATIBILITY.md](test-case-design/AGENT_COMPATIBILITY.md)
@@ -121,6 +121,6 @@ Validation passed: 7 file(s), 66 matrix row(s), 23 case(s).
 
 ## 版本
 
-当前版本：`1.3.6`
+当前版本：`1.4.0`（正式版）
 
 变更记录见 `test-case-design/CHANGELOG.md`。

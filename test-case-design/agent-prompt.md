@@ -8,13 +8,13 @@
 name: test-case-design
 description: 根据页面需求生成可执行、可追溯的 Web 和响应式 UI 测试用例，覆盖组件状态、可访问性与相关异常；不用于纯接口、性能或专业安全测试。
 agent_created: true
-version: "1.3.6"
+version: "1.4.0"
 display_name: "通用 UI 测试用例设计"
 display_name_en: "General UI Test Case Designer"
 description_zh: "根据页面需求生成可执行、可追溯的 Web 和响应式 UI 测试用例"
 description_en: "Generate executable and traceable Web and responsive UI test cases from page requirements"
 metadata:
-  version: "1.3.6"
+  version: "1.4.0"
   short-description: "生成可追溯的通用 Web UI 测试用例"
 ---
 
@@ -274,7 +274,7 @@ python scripts/validate_cases.py --mode full <完整文件>
 - [ ] 完整模式矩阵每行都有 `source_refs`、`required_reason` 和方法字段
 - [ ] 完整模式每个 `required: true` 行至少被一条用例覆盖
 - [ ] 完整模式每条用例都有 `状态与依据`、`对象`、`需求来源`、`覆盖项`
-- [ ] 精简模式待确认用例标题带 `[待确认]`
+- [ ] 精简模式待确认用例的编号行标记 `[待确认]`
 - [ ] 用例描述是完整句子，包含条件、操作和可观察结果，不是短语
 - [ ] 边界值每个点、特殊符号每个符号都单独成例，没有机械重复拆分
 - [ ] 可执行用例没有未确认的文案、阈值、平台或业务规则
@@ -528,7 +528,7 @@ UI 模型
 - 覆盖项只引用已定义矩阵行
 - 可执行用例不能包含尚未确认的精确文案或阈值
 - 所有明确需求的矩阵行必须引用真实 `R` 编号
-- 修改类用例必须写后置条件和清理方式
+- 修改类用例必须在 `后置与清理` 中写明变化和清理方式
 - 组件模块只在页面实际出现对应组件时加载
 
 ## 字段中英对照
@@ -544,7 +544,6 @@ UI 模型
 | `source_refs` | 需求来源编号 |
 | `component_id` | 组件编号 |
 | `component_type` | 组件类型 |
-| `coverage_ids` | 用例引用的覆盖项编号列表 |
 | `class_type` | 等价类类型 |
 | `boundary_type` | 边界点类型 |
 | `rule_id` | 判定规则编号 |
@@ -1559,7 +1558,7 @@ directions：LTR / RTL
 - [ ] `预期结果`是可观察、可判断的
 - [ ] 修改页面、数据或会话的用例在 `后置与清理` 中写明变化
 - [ ] 测试账号、文件、数据和网络模拟在 `后置与清理` 中写明清理方式
-- [ ] 精简模式待确认用例标题带 `[待确认]`
+- [ ] 精简模式待确认用例的编号行标记 `[待确认]`
 - [ ] 完整模式 `状态与依据`只使用 `可执行-需求原文`、`可执行-项目约定` 或 `待确认`
 - [ ] 完整模式每条用例都有非空 `覆盖项`，且引用的编号存在
 - [ ] 完整模式每条用例的 `对象` 写明了平台和组件类型

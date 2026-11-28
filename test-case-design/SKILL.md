@@ -2,13 +2,13 @@
 name: test-case-design
 description: 根据页面需求生成可执行、可追溯的 Web 和响应式 UI 测试用例，覆盖组件状态、可访问性与相关异常；不用于纯接口、性能或专业安全测试。
 agent_created: true
-version: "1.3.6"
+version: "1.4.0"
 display_name: "通用 UI 测试用例设计"
 display_name_en: "General UI Test Case Designer"
 description_zh: "根据页面需求生成可执行、可追溯的 Web 和响应式 UI 测试用例"
 description_en: "Generate executable and traceable Web and responsive UI test cases from page requirements"
 metadata:
-  version: "1.3.6"
+  version: "1.4.0"
   short-description: "生成可追溯的通用 Web UI 测试用例"
 ---
 
@@ -268,7 +268,7 @@ python scripts/validate_cases.py --mode full <完整文件>
 - [ ] 完整模式矩阵每行都有 `source_refs`、`required_reason` 和方法字段
 - [ ] 完整模式每个 `required: true` 行至少被一条用例覆盖
 - [ ] 完整模式每条用例都有 `状态与依据`、`对象`、`需求来源`、`覆盖项`
-- [ ] 精简模式待确认用例标题带 `[待确认]`
+- [ ] 精简模式待确认用例的编号行标记 `[待确认]`
 - [ ] 用例描述是完整句子，包含条件、操作和可观察结果，不是短语
 - [ ] 边界值每个点、特殊符号每个符号都单独成例，没有机械重复拆分
 - [ ] 可执行用例没有未确认的文案、阈值、平台或业务规则

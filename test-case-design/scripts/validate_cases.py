@@ -29,6 +29,7 @@ METHOD_FIELDS = {
     "安全测试": ("attack_type",),
     "异常/容错": ("failure_type",),
 }
+# 1.3.4 之前的旧字段，只用于历史样例兼容；正式输出不得使用。
 OLD_CASE_FIELDS = (
     "用例描述",
     "执行状态",
