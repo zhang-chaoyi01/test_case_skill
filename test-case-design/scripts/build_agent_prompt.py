@@ -5,7 +5,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "agent-prompt.md"
 SOURCES = (
     "SKILL.md",
-    "references/schema.md",
+    "SCHEMA.md",
+    "references/README.md",
     "METHODS.md",
     "references/data-display.md",
     "references/file-transfer.md",

@@ -162,6 +162,7 @@ UI 模型：注册页、用户名、密码、确认密码、协议、按钮、�
 ```text
 test-case-design/
   SKILL.md             技能主说明：输入、流程、输出模式
+  SCHEMA.md            UI 模型、覆盖矩阵和用例契约
   METHODS.md           7 种测试设计方法操作卡
   SECURITY.md          UI 层安全测试，按页面风险触发
   RELIABILITY.md       弱网、断网、超时、重试、重复提交
@@ -174,7 +175,7 @@ test-case-design/
   agents/              Codex / OpenAI 技能元数据
   checklists/          交付前质量检查清单
   examples/            完整模式示例
-  references/          UI 模型、覆盖矩阵、用例契约和组件覆盖包
+  references/          组件覆盖包与跨包组合规则
   scripts/             build_agent_prompt.py、validate_cases.py、package_release.py（仅源码仓库）
 ```
 

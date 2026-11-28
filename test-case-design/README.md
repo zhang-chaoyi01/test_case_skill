@@ -23,7 +23,8 @@
 SKILL.md                         技能主说明和输出契约
 agents/openai.yaml               Codex UI 元数据
 METHODS.md                       测试设计方法操作卡
-references/schema.md             统一 UI 模型、矩阵和用例契约
+SCHEMA.md                        统一 UI 模型、矩阵和用例契约
+references/README.md              覆盖包索引与跨包组合规则
 references/data-display.md       表格、列表、筛选、排序和分页
 references/file-transfer.md      上传、下载、导入和导出
 references/navigation-overlay.md 弹窗、抽屉、菜单和导航
