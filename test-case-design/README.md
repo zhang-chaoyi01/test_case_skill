@@ -24,7 +24,6 @@ SKILL.md                         技能主说明和输出契约
 agent-prompt.md                  通用单文件完整版
 agent-prompt-lite.md             小上下文精简版
 assets/                          输出模板与注册页完整/精简示例
-checklists/quality.md            发布和交付前检查清单
 references/
   README.md                      覆盖包索引与跨包组合规则
   SCHEMA.md                      统一 UI 模型、矩阵和用例契约
@@ -138,6 +137,6 @@ python -X utf8 scripts\validate_cases.py assets\registration-form-example.md
 
 ## 版本
 
-当前版本：`2.0.0`（正式版）
+当前版本：`2.0.1`（正式版）
 
 详细变更见 `CHANGELOG.md`。

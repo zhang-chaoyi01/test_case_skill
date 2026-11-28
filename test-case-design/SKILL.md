@@ -2,13 +2,13 @@
 name: test-case-design
 description: 根据页面需求生成可执行、可追溯的 Web 和响应式 UI 测试用例，覆盖组件状态、可访问性与相关异常；不用于纯接口、性能或专业安全测试。
 agent_created: true
-version: "2.0.0"
+version: "2.0.1"
 display_name: "通用 UI 测试用例设计"
 display_name_en: "General UI Test Case Designer"
 description_zh: "根据页面需求生成可执行、可追溯的 Web 和响应式 UI 测试用例"
 description_en: "Generate executable and traceable Web and responsive UI test cases from page requirements"
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   short-description: "生成可追溯的通用 Web UI 测试用例"
 ---
 
@@ -69,6 +69,7 @@ metadata:
 - 特殊符号每个符号单独成例，不得把多个符号放入同一条用例。
 - 拆分以独立规则或独立可观察结果为单位，不按“输入里有几个错误特征”机械拆分；同一输入同时触发同一规则的两个方向（如首尾下划线）可以合并成一条。
 - 已被其他规则覆盖的同类错误不重复造例；例如长度边界已覆盖时，不再为同长度的纯数字长度错误单独造例。
+- 需求明确不包含的入口，按风险决定是否做范围校验；未做时写入未决问题。
 
 ## 工作流
 

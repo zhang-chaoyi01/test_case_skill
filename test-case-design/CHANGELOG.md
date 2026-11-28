@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1 - 2026-11-28 · 正式版
+
+- 删除 `checklists/quality.md`，细项并入 `SKILL.md`、`SCHEMA.md` 和 `METHODS.md`
+- `agent-prompt.md` 不再合并质量检查清单
+
 ## 2.0.0 - 2026-11-28 · 正式版
 
 - 完整模式移除 `状态与依据` 字段，字段数从 12 调整为 11

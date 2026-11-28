@@ -1,6 +1,6 @@
 # Test Case Skill
 
-[![Version](https://img.shields.io/badge/version-2.0.0-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v2.0.0)
+[![Version](https://img.shields.io/badge/version-2.0.1-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v2.0.1)
 [![License](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE)
 [![WorkBuddy](https://img.shields.io/badge/WorkBuddy-ready-7c3aed?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/latest)
 [![Codex](https://img.shields.io/badge/Codex-ready-111827?style=flat-square)](test-case-design/README.md)
@@ -126,7 +126,7 @@ UI 模型：注册页、用户名、密码、确认密码、协议、按钮、�
 
 ### WorkBuddy
 
-- [下载 `test-case-design-skill-v2.0.0.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v2.0.0/test-case-design-skill-v2.0.0.zip) 并导入
+- [下载 `test-case-design-skill-v2.0.1.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v2.0.1/test-case-design-skill-v2.0.1.zip) 并导入
 - 或直接导入 `test-case-design/` 文件夹
 
 ### Codex
@@ -160,7 +160,6 @@ test-case-design/
   CHANGELOG.md         版本记录
   LICENSE              MIT
   assets/              输出模板与注册页完整/精简示例
-  checklists/          交付前质量检查清单
   references/
     README.md          覆盖包索引与组合规则
     SCHEMA.md          UI 模型、覆盖矩阵和用例契约
@@ -189,6 +188,6 @@ Validation passed: 1 file(s), 4 matrix row(s), 4 case(s).
 
 ## 版本
 
-当前版本：`2.0.0`（正式版）
+当前版本：`2.0.1`（正式版）
 
 变更记录见 `test-case-design/CHANGELOG.md`。

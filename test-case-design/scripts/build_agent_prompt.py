@@ -15,7 +15,6 @@ SOURCES = (
     "references/packs/platform-i18n.md",
     "references/SECURITY.md",
     "references/RELIABILITY.md",
-    "checklists/quality.md",
 )
 
 
