@@ -10,6 +10,8 @@
 - 增加用例组织规则：多页面按用户旅程组织，单页面按实际操作顺序组织
 - 发布 zip 改为包含 scripts、VALIDATION、assets 和 references 全部文件
 - 新增 `assets/` 输入表格、用例表格和单条用例模板
+- 删除 VALIDATION、AGENT_COMPATIBILITY 和 2 个重复样例
+- references 收敛为扁平文件 + packs 子目录
 - 契约和专项文档归入 `references/`，按 methods、packs、security、reliability、validation、compatibility 分目录
 - 5 个覆盖包补充「最小必测 / 补充项 / 示例矩阵行」
 - `file-transfer` 补充导入、导出覆盖

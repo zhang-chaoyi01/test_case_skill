@@ -12,10 +12,17 @@
 | `packs/accessibility.md` | 键盘、焦点、读屏、对比度、放大 |
 | `packs/platform-i18n.md` | 多端、浏览器、断点、语言、时区、RTL |
 
+## 其他参考
+
+- `SCHEMA.md`：契约
+- `METHODS.md`：测试设计方法
+- `SECURITY.md`：安全测试
+- `RELIABILITY.md`：异常/容错测试
+
 ## 加载顺序
 
 1. 读 `SCHEMA.md`，确定字段、矩阵和用例契约
-2. 读 `methods/METHODS.md`，选择测试设计方法
+2. 读 `METHODS.md`，选择测试设计方法
 3. 只加载页面实际出现的组件覆盖包
 4. 先在覆盖矩阵中建立组件行，再生成用例
 
@@ -26,7 +33,7 @@
 - 上传弹窗：`file-transfer` 管文件选择、限制、进度和清理，`navigation-overlay` 管弹窗生命周期。
 - 响应式与可访问性：`platform-i18n` 管视口和断点，`accessibility` 管键盘、焦点和播报；不要互相复制。
 - 国际化与数据展示：`platform-i18n` 管日期、数字、时区和 RTL，`data-display` 管列、排序和筛选行为。
-- 文件安全与上传：`file-transfer` 管文件输入和清理，`security/SECURITY.md` 管注入、错误泄露和权限风险；不重复生成同一条用例。
+- 文件安全与上传：`file-transfer` 管文件输入和清理，`SECURITY.md` 管注入、错误泄露和权限风险；不重复生成同一条用例。
 - 跨包交互只在组合会产生新结果时建矩阵行，例如“筛选后批量操作跨页选择”；单独组件行为留在原包。
 
 ## 最小覆盖与补充项

@@ -7,14 +7,14 @@ SOURCES = (
     "SKILL.md",
     "references/SCHEMA.md",
     "references/README.md",
-    "references/methods/METHODS.md",
+    "references/METHODS.md",
     "references/packs/data-display.md",
     "references/packs/file-transfer.md",
     "references/packs/navigation-overlay.md",
     "references/packs/accessibility.md",
     "references/packs/platform-i18n.md",
-    "references/security/SECURITY.md",
-    "references/reliability/RELIABILITY.md",
+    "references/SECURITY.md",
+    "references/RELIABILITY.md",
     "checklists/quality.md",
 )
 

@@ -139,10 +139,12 @@ UI 模型：注册页、用户名、密码、确认密码、协议、按钮、�
 
 ### 其他 Agent
 
-- 豆包 / 豆包工作：选择「上传技能」，上传 Releases 中的 `test-case-design-skill-v1.4.0.zip`
-- 只能上传一个文件：使用 `test-case-design/agent-prompt.md`
-- 上下文较小或只支持规则文件：使用 `test-case-design/agent-prompt-lite.md`
-- 各平台接入方式见 [AGENT_COMPATIBILITY.md](test-case-design/references/compatibility/AGENT_COMPATIBILITY.md)
+| Agent | 使用方式 |
+|---|---|
+| 豆包 / 豆包工作 | 选择「上传技能」，上传 Releases 中的 zip 包 |
+| ChatGPT / Claude Projects | 上传完整目录，或使用 `agent-prompt.md` |
+| Cursor / Cline / Windsurf | 规则文件 + `agent-prompt-lite.md` |
+| Dify / Coze | 系统提示词 + 知识库 |
 
 ## 先看样例
 
@@ -153,7 +155,6 @@ UI 模型：注册页、用户名、密码、确认密码、协议、按钮、�
 - [文件上传](test-case-design/examples/file-upload.md)
 - [弹窗与抽屉](test-case-design/examples/modal-navigation.md)
 - [可访问性与响应式](test-case-design/examples/accessibility-responsive.md)
-- [覆盖矩阵](test-case-design/examples/coverage-matrix.md)
 
 ## 目录
 
@@ -171,12 +172,10 @@ test-case-design/
   references/
     README.md          覆盖包索引与组合规则
     SCHEMA.md          UI 模型、覆盖矩阵和用例契约
-    methods/           测试设计方法
+    METHODS.md         测试设计方法
+    SECURITY.md        UI 层安全测试
+    RELIABILITY.md     弱网、断网、超时、重试
     packs/             组件覆盖包
-    security/          UI 层安全测试
-    reliability/       弱网、断网、超时、重试
-    validation/        验证摘要
-    compatibility/     Agent 接入方式
   scripts/             build_agent_prompt.py、validate_cases.py、package_release.py
 ```
 

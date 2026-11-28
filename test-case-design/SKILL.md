@@ -101,14 +101,14 @@ metadata:
 
 | 页面能力 | 按需读取 |
 |---|---|
-| 表单、字段、选择、搜索输入 | `references/methods/METHODS.md` |
+| 表单、字段、选择、搜索输入 | `references/METHODS.md` |
 | 表格、列表、筛选、排序、分页、批量操作 | `references/packs/data-display.md` |
 | 上传、下载、导入、导出 | `references/packs/file-transfer.md` |
 | 弹窗、抽屉、菜单、标签页、导航、历史返回 | `references/packs/navigation-overlay.md` |
 | 键盘、焦点、读屏、对比度、放大 | `references/packs/accessibility.md` |
 | 多设备、浏览器、断点、语言、时区、RTL | `references/packs/platform-i18n.md` |
-| 注入、回显、敏感信息、权限呈现 | `references/security/SECURITY.md` |
-| 慢响应、断网、重试、重复提交 | `references/reliability/RELIABILITY.md` |
+| 注入、回显、敏感信息、权限呈现 | `references/SECURITY.md` |
+| 慢响应、断网、重试、重复提交 | `references/RELIABILITY.md` |
 
 不要加载与当前页面无关的模块。页面同时包含多类组件时，可以读取多个相关模块；组合和去重按 `references/README.md` 的主覆盖包规则处理。
 

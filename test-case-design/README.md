@@ -30,12 +30,10 @@ examples/                        表单、表格、文件和抽屉验收样例
 references/
   README.md                      覆盖包索引与跨包组合规则
   SCHEMA.md                      统一 UI 模型、矩阵和用例契约
-  methods/METHODS.md             测试设计方法操作卡
+  METHODS.md                     测试设计方法操作卡
+  SECURITY.md                    按需触发的 UI 层安全测试
+  RELIABILITY.md                 按需触发的异常/容错测试
   packs/                         组件覆盖包
-  security/SECURITY.md           按需触发的 UI 层安全测试
-  reliability/RELIABILITY.md     按需触发的异常/容错测试
-  validation/VALIDATION.md       当前版本验证摘要
-  compatibility/AGENT_COMPATIBILITY.md  各 Agent 接入方式
 scripts/build_agent_prompt.py    生成完整单文件版
 scripts/validate_cases.py        校验矩阵、字段和覆盖追溯
 scripts/package_release.py       生成发布 zip
@@ -55,10 +53,15 @@ python -X utf8 scripts\validate_cases.py examples
 
 ## 在其他 Agent 中使用
 
-- 豆包 / 豆包工作：选择「上传技能」，上传 Releases 中的 zip 包
-- 只能上传一个文件：使用 `agent-prompt.md`
-- 上下文较小或只支持规则文件：使用 `agent-prompt-lite.md`
-- 各平台接入方式见 `references/compatibility/AGENT_COMPATIBILITY.md`
+| Agent | 使用方式 |
+|---|---|
+| WorkBuddy | 导入本目录或 zip 包 |
+| 豆包 / 豆包工作 | 上传技能 zip 包 |
+| Codex | 放入 `%USERPROFILE%\.codex\skills\test-case-design` |
+| Claude Code | 放入 `~/.claude/skills/test-case-design` 或项目 `.claude/skills/` |
+| ChatGPT / Claude Projects | 上传完整目录，或使用 `agent-prompt.md` |
+| Cursor / Cline / Windsurf | 规则文件 + `agent-prompt-lite.md` |
+| Dify / Coze | 系统提示词 + 知识库 |
 
 ## 在 Codex 中使用
 
