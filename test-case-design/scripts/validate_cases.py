@@ -49,7 +49,7 @@ OLD_CASE_FIELDS = (
     "生成方式",
     "设计人",
 )
-NEW_CASE_FIELDS = (
+CONCISE_CASE_FIELDS = (
     "用例描述",
     "用例性质",
     "优先级",
@@ -58,13 +58,13 @@ NEW_CASE_FIELDS = (
     "操作步骤",
     "预期结果",
     "后置与清理",
+)
+FULL_CASE_FIELDS = CONCISE_CASE_FIELDS + (
     "状态与依据",
     "覆盖项",
     "需求来源",
     "对象",
-    "自动化状态",
 )
-CASE_FIELDS = OLD_CASE_FIELDS
 
 
 @dataclass(frozen=True)
@@ -200,7 +200,7 @@ def source_tokens(value: str) -> list[str]:
     return re.findall(r"\bR\d{2,}\b", value)
 
 
-def validate_file(path: Path) -> tuple[int, int, list[str]]:
+def validate_file(path: Path, requested_mode: str = "auto") -> tuple[int, int, list[str]]:
     text = path.read_text(encoding="utf-8")
     matrix_rows, errors = parse_matrix(text)
     matrix_ids = {row.id for row in matrix_rows}
@@ -209,6 +209,10 @@ def validate_file(path: Path) -> tuple[int, int, list[str]]:
     covered_ids: set[str] = set()
     cases = parse_cases(text)
 
+    mode = requested_mode
+    if mode == "auto":
+        mode = "full" if (matrix_rows or source_ids) else "concise"
+
     if "用例标题：" in text:
         errors.append("检测到旧字段“用例标题”，1.3.4 起须改为“用例描述”")
     if "用例描述：" in text and not cases:
@@ -216,30 +220,38 @@ def validate_file(path: Path) -> tuple[int, int, list[str]]:
             "存在“用例描述：”字段但未解析到用例："
             "用例必须放在 ```text 或 ```markdown 代码块中"
         )
-    if not matrix_rows and not cases:
+    if not cases and not matrix_rows:
         errors.append("文件中没有可解析的覆盖矩阵或用例")
 
-    if cases and not matrix_rows:
-        errors.append("存在用例但没有可解析的覆盖矩阵")
-    if cases and not source_ids:
-        errors.append("存在用例但没有可解析的需求来源表")
-
-    for row in matrix_rows:
-        for source_id in source_tokens(row.source_refs):
-            if source_id not in source_ids:
-                errors.append(
-                    f"矩阵 {row.id}：引用了未定义来源 {source_id}"
-                )
+    if mode == "full":
+        if cases and not matrix_rows:
+            errors.append("完整模式存在用例但没有可解析的覆盖矩阵")
+        if cases and not source_ids:
+            errors.append("完整模式存在用例但没有可解析的需求来源表")
+        for row in matrix_rows:
+            for source_id in source_tokens(row.source_refs):
+                if source_id not in source_ids:
+                    errors.append(
+                        f"矩阵 {row.id}：引用了未定义来源 {source_id}"
+                    )
 
     for line_number, body in cases:
         case_label = f"第 {line_number} 行用例"
-        is_new = bool(re.search(r"(?m)^用例性质：", body))
-        fields = NEW_CASE_FIELDS if is_new else OLD_CASE_FIELDS
+        is_old = bool(re.search(r"(?m)^执行状态：", body))
+        is_full = mode == "full"
+
+        if is_old:
+            fields = OLD_CASE_FIELDS
+        elif is_full:
+            fields = FULL_CASE_FIELDS
+        else:
+            fields = CONCISE_CASE_FIELDS
+
         for field in fields:
             if not re.search(rf"(?m)^{re.escape(field)}：", body):
                 errors.append(f"{case_label}：缺少字段 {field}")
 
-        if is_new:
+        if not is_old:
             nature = field_value(body, "用例性质")
             if nature not in {"正例", "反例"}:
                 errors.append(f"{case_label}：无效用例性质 {nature!r}")
@@ -248,23 +260,7 @@ def validate_file(path: Path) -> tuple[int, int, list[str]]:
             if priority not in {"P0", "P1", "P2"}:
                 errors.append(f"{case_label}：无效优先级 {priority!r}")
 
-            status_raw = field_value(body, "状态与依据")
-            if status_raw in {"可执行-需求原文", "可执行-项目约定"}:
-                status = "可执行"
-            elif status_raw == "待确认":
-                status = "待确认"
-            else:
-                status = ""
-                errors.append(f"{case_label}：无效状态与依据 {status_raw!r}")
-
-            auto_status = field_value(body, "自动化状态")
-            if auto_status not in {"可自动化", "半自动", "人工"}:
-                errors.append(f"{case_label}：无效自动化状态 {auto_status!r}")
-
-            coverage_field = "覆盖项"
-            source_field = "需求来源"
-            required_fields = ("对象", "后置与清理")
-        else:
+        if is_old:
             status = field_value(body, "执行状态")
             if status not in {"可执行", "待确认"}:
                 errors.append(f"{case_label}：无效执行状态 {status!r}")
@@ -274,33 +270,53 @@ def validate_file(path: Path) -> tuple[int, int, list[str]]:
             coverage_field = "覆盖项（coverage_ids）"
             source_field = "需求来源编号"
             required_fields = ("平台/组件", "后置条件", "清理方式")
+        elif is_full:
+            status_raw = field_value(body, "状态与依据")
+            if status_raw in {"可执行-需求原文", "可执行-项目约定"}:
+                status = "可执行"
+            elif status_raw == "待确认":
+                status = "待确认"
+            else:
+                status = ""
+                errors.append(f"{case_label}：无效状态与依据 {status_raw!r}")
 
-        if status == "可执行" and "待确认" in body:
+            coverage_field = "覆盖项"
+            source_field = "需求来源"
+            required_fields = ("对象", "后置与清理")
+        else:
+            status = "可执行"
+            coverage_field = None
+            source_field = None
+            required_fields = ("后置与清理",)
+
+        if is_full and status == "可执行" and "待确认" in body:
             errors.append(f"{case_label}：可执行用例仍包含“待确认”")
 
-        coverage_ids = parse_ids(field_value(body, coverage_field))
-        if not coverage_ids:
-            errors.append(f"{case_label}：覆盖项为空")
-        covered_ids.update(coverage_ids)
-        for coverage_id in coverage_ids:
-            if coverage_id not in matrix_ids:
-                errors.append(f"{case_label}：未定义覆盖项 {coverage_id}")
+        if is_full:
+            coverage_ids = parse_ids(field_value(body, coverage_field))
+            if not coverage_ids:
+                errors.append(f"{case_label}：覆盖项为空")
+            covered_ids.update(coverage_ids)
+            for coverage_id in coverage_ids:
+                if coverage_id not in matrix_ids:
+                    errors.append(f"{case_label}：未定义覆盖项 {coverage_id}")
 
-        source_refs = field_value(body, source_field)
-        tokens = source_tokens(source_refs)
-        if not tokens:
-            errors.append(f"{case_label}：缺少有效 R 编号")
-        for source_id in tokens:
-            if source_id not in source_ids:
-                errors.append(f"{case_label}：引用了未定义来源 {source_id}")
+            source_refs = field_value(body, source_field)
+            tokens = source_tokens(source_refs)
+            if not tokens:
+                errors.append(f"{case_label}：缺少有效 R 编号")
+            for source_id in tokens:
+                if source_id not in source_ids:
+                    errors.append(f"{case_label}：引用了未定义来源 {source_id}")
 
         for field in required_fields:
             if not field_value(body, field):
                 errors.append(f"{case_label}：{field} 不能为空")
 
-    missing = sorted(required_ids - covered_ids)
-    if cases and missing:
-        errors.append(f"必覆盖项未被用例引用：{', '.join(missing)}")
+    if mode == "full":
+        missing = sorted(required_ids - covered_ids)
+        if cases and missing:
+            errors.append(f"必覆盖项未被用例引用：{', '.join(missing)}")
     return len(matrix_rows), len(cases), errors
 
 
@@ -330,6 +346,12 @@ def main() -> int:
         default=["examples"],
         help="Markdown files or directories. Defaults to examples.",
     )
+    parser.add_argument(
+        "--mode",
+        choices=("auto", "concise", "full"),
+        default="auto",
+        help="Validation mode. auto detects full when a matrix/source table exists.",
+    )
     args = parser.parse_args()
 
     missing = [raw for raw in args.paths if not Path(raw).exists()]
@@ -346,7 +368,7 @@ def main() -> int:
     total_cases = 0
     all_errors: list[str] = []
     for path in files:
-        rows, cases, errors = validate_file(path)
+        rows, cases, errors = validate_file(path, args.mode)
         total_rows += rows
         total_cases += cases
         all_errors.extend(f"{path}: {error}" for error in errors)
