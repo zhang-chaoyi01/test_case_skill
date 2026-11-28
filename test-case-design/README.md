@@ -22,25 +22,23 @@
 ```text
 SKILL.md                         技能主说明和输出契约
 agents/openai.yaml               Codex UI 元数据
-METHODS.md                       测试设计方法操作卡
-SCHEMA.md                        统一 UI 模型、矩阵和用例契约
-references/README.md              覆盖包索引与跨包组合规则
-references/data-display.md       表格、列表、筛选、排序和分页
-references/file-transfer.md      上传、下载、导入和导出
-references/navigation-overlay.md 弹窗、抽屉、菜单和导航
-references/accessibility.md      键盘、焦点、读屏和视觉可访问性
-references/platform-i18n.md      多端、响应式、语言、时区和 RTL
-SECURITY.md                      按需触发的 UI 层安全测试
-RELIABILITY.md                   按需触发的异常/容错测试
 agent-prompt.md                  通用单文件完整版
 agent-prompt-lite.md             小上下文精简版
-AGENT_COMPATIBILITY.md           各 Agent 接入方式
-scripts/build_agent_prompt.py    生成完整单文件版（仅源码仓库）
-scripts/validate_cases.py        校验矩阵、字段和覆盖追溯（仅源码仓库）
-scripts/package_release.py       生成不含脚本和验证记录的发布 zip（仅源码仓库）
+assets/                          输入表格和用例模板
 checklists/quality.md            发布和交付前检查清单
 examples/                        表单、表格、文件和抽屉验收样例
-VALIDATION.md                    当前版本验证摘要（仅源码仓库）
+references/
+  README.md                      覆盖包索引与跨包组合规则
+  SCHEMA.md                      统一 UI 模型、矩阵和用例契约
+  methods/METHODS.md             测试设计方法操作卡
+  packs/                         组件覆盖包
+  security/SECURITY.md           按需触发的 UI 层安全测试
+  reliability/RELIABILITY.md     按需触发的异常/容错测试
+  validation/VALIDATION.md       当前版本验证摘要
+  compatibility/AGENT_COMPATIBILITY.md  各 Agent 接入方式
+scripts/build_agent_prompt.py    生成完整单文件版
+scripts/validate_cases.py        校验矩阵、字段和覆盖追溯
+scripts/package_release.py       生成发布 zip
 CHANGELOG.md                     版本记录
 LICENSE                          MIT
 ```
@@ -60,7 +58,7 @@ python -X utf8 scripts\validate_cases.py examples
 - 豆包 / 豆包工作：选择「上传技能」，上传 Releases 中的 zip 包
 - 只能上传一个文件：使用 `agent-prompt.md`
 - 上下文较小或只支持规则文件：使用 `agent-prompt-lite.md`
-- 各平台接入方式见 `AGENT_COMPATIBILITY.md`
+- 各平台接入方式见 `references/compatibility/AGENT_COMPATIBILITY.md`
 
 ## 在 Codex 中使用
 

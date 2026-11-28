@@ -142,7 +142,7 @@ UI 模型：注册页、用户名、密码、确认密码、协议、按钮、�
 - 豆包 / 豆包工作：选择「上传技能」，上传 Releases 中的 `test-case-design-skill-v1.4.0.zip`
 - 只能上传一个文件：使用 `test-case-design/agent-prompt.md`
 - 上下文较小或只支持规则文件：使用 `test-case-design/agent-prompt-lite.md`
-- 各平台接入方式见 [AGENT_COMPATIBILITY.md](test-case-design/AGENT_COMPATIBILITY.md)
+- 各平台接入方式见 [AGENT_COMPATIBILITY.md](test-case-design/references/compatibility/AGENT_COMPATIBILITY.md)
 
 ## 先看样例
 
@@ -160,24 +160,25 @@ UI 模型：注册页、用户名、密码、确认密码、协议、按钮、�
 ```text
 test-case-design/
   SKILL.md             技能主说明：输入、流程、输出模式
-  SCHEMA.md            UI 模型、覆盖矩阵和用例契约
-  METHODS.md           7 种测试设计方法操作卡
-  SECURITY.md          UI 层安全测试，按页面风险触发
-  RELIABILITY.md       弱网、断网、超时、重试、重复提交
-  VALIDATION.md        当前版本验证摘要（仅源码仓库）
   agent-prompt.md      通用单文件完整版
   agent-prompt-lite.md 小上下文精简版
-  AGENT_COMPATIBILITY.md  各 Agent 接入方式
   CHANGELOG.md         版本记录
   LICENSE              MIT
   agents/              Codex / OpenAI 技能元数据
+  assets/              输入表格和用例模板
   checklists/          交付前质量检查清单
   examples/            完整输出示例
-  references/          组件覆盖包与跨包组合规则
-  scripts/             build_agent_prompt.py、validate_cases.py、package_release.py（仅源码仓库）
+  references/
+    README.md          覆盖包索引与组合规则
+    SCHEMA.md          UI 模型、覆盖矩阵和用例契约
+    methods/           测试设计方法
+    packs/             组件覆盖包
+    security/          UI 层安全测试
+    reliability/       弱网、断网、超时、重试
+    validation/        验证摘要
+    compatibility/     Agent 接入方式
+  scripts/             build_agent_prompt.py、validate_cases.py、package_release.py
 ```
-
-发布 zip 只包含 Agent 使用所需文件，不包含 `scripts/` 和 `VALIDATION.md`。
 
 ## 已验证
 

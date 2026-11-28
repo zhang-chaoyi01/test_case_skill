@@ -10,8 +10,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
 EXCLUDED_NAMES = {
-    "scripts",
-    "VALIDATION.md",
     "__pycache__",
     ".DS_Store",
     "Thumbs.db",
@@ -53,7 +51,7 @@ def main() -> None:
                     archive.write(path, path.relative_to(staged.parent))
 
     print(f"Built {output} ({output.stat().st_size} bytes)")
-    print("Excluded: scripts/, VALIDATION.md, __pycache__/")
+    print("Excluded: __pycache__/, .DS_Store, Thumbs.db")
 
 
 if __name__ == "__main__":

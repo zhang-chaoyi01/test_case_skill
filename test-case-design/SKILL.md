@@ -84,7 +84,7 @@ metadata:
 
 ### 第 2 步：建立 UI 模型
 
-按 `SCHEMA.md` 建立页面、环境、组件、状态、数据、动作、依据和后置与清理模型。
+按 `references/SCHEMA.md` 建立页面、环境、组件、状态、数据、动作、依据和后置与清理模型。
 
 必须识别组件类型，而不只是识别字段和按钮：
 
@@ -101,14 +101,14 @@ metadata:
 
 | 页面能力 | 按需读取 |
 |---|---|
-| 表单、字段、选择、搜索输入 | `METHODS.md` |
-| 表格、列表、筛选、排序、分页、批量操作 | `references/data-display.md` |
-| 上传、下载、导入、导出 | `references/file-transfer.md` |
-| 弹窗、抽屉、菜单、标签页、导航、历史返回 | `references/navigation-overlay.md` |
-| 键盘、焦点、读屏、对比度、放大 | `references/accessibility.md` |
-| 多设备、浏览器、断点、语言、时区、RTL | `references/platform-i18n.md` |
-| 注入、回显、敏感信息、权限呈现 | `SECURITY.md` |
-| 慢响应、断网、重试、重复提交 | `RELIABILITY.md` |
+| 表单、字段、选择、搜索输入 | `references/methods/METHODS.md` |
+| 表格、列表、筛选、排序、分页、批量操作 | `references/packs/data-display.md` |
+| 上传、下载、导入、导出 | `references/packs/file-transfer.md` |
+| 弹窗、抽屉、菜单、标签页、导航、历史返回 | `references/packs/navigation-overlay.md` |
+| 键盘、焦点、读屏、对比度、放大 | `references/packs/accessibility.md` |
+| 多设备、浏览器、断点、语言、时区、RTL | `references/packs/platform-i18n.md` |
+| 注入、回显、敏感信息、权限呈现 | `references/security/SECURITY.md` |
+| 慢响应、断网、重试、重复提交 | `references/reliability/RELIABILITY.md` |
 
 不要加载与当前页面无关的模块。页面同时包含多类组件时，可以读取多个相关模块；组合和去重按 `references/README.md` 的主覆盖包规则处理。
 
@@ -167,7 +167,7 @@ component_id          # 组件编号
 
 ### 第 5 步：生成用例
 
-用例字段和顺序见 `SCHEMA.md`。默认使用精简**输出**，但生成阶段必须先完成完整覆盖矩阵。
+用例字段和顺序见 `references/SCHEMA.md`。默认使用精简**输出**，但生成阶段必须先完成完整覆盖矩阵。
 
 - 精简输出每条用例包含：`用例描述`、`用例性质`、`优先级`、`前置条件`、`测试数据`、`操作步骤`、`预期结果`、`后置与清理`
 - 精简输出不展示矩阵，但仍必须完成需求映射、组件最小必测和 required 覆盖检查
@@ -212,7 +212,7 @@ python scripts/validate_cases.py --mode concise <用例文件>
 python scripts/validate_cases.py --mode full <完整文件>
 ```
 
-含义：运行用例校验脚本；`concise` 只校验用例字段，**不验证覆盖完整性**；`full` 同时校验矩阵、来源和覆盖缺口。脚本只存在于源码仓库，发布 zip 不包含。
+含义：运行用例校验脚本；`concise` 只校验用例字段，**不验证覆盖完整性**；`full` 同时校验矩阵、来源和覆盖缺口。脚本随 skill 包提供。
 
 精简输出仍须完成覆盖门禁。`concise` 只校验字段，不验证覆盖完整性；覆盖缺口不能静默遗漏，完整输出下应写入矩阵、摘要和未决问题。
 
@@ -241,7 +241,7 @@ python scripts/validate_cases.py --mode full <完整文件>
 5. 完整摘要
 6. 未决问题
 
-覆盖矩阵和用例字段以 `SCHEMA.md` 为准。
+覆盖矩阵和用例字段以 `references/SCHEMA.md` 为准。
 
 ### 校验摘要
 

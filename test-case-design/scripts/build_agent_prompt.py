@@ -5,16 +5,16 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "agent-prompt.md"
 SOURCES = (
     "SKILL.md",
-    "SCHEMA.md",
+    "references/SCHEMA.md",
     "references/README.md",
-    "METHODS.md",
-    "references/data-display.md",
-    "references/file-transfer.md",
-    "references/navigation-overlay.md",
-    "references/accessibility.md",
-    "references/platform-i18n.md",
-    "SECURITY.md",
-    "RELIABILITY.md",
+    "references/methods/METHODS.md",
+    "references/packs/data-display.md",
+    "references/packs/file-transfer.md",
+    "references/packs/navigation-overlay.md",
+    "references/packs/accessibility.md",
+    "references/packs/platform-i18n.md",
+    "references/security/SECURITY.md",
+    "references/reliability/RELIABILITY.md",
     "checklists/quality.md",
 )
 

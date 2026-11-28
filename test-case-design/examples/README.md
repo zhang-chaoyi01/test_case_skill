@@ -16,7 +16,7 @@
 ## 使用方式
 
 - 学习追溯关系、矩阵设计和判定逻辑：可以读本目录样例。
-- 学习精简输出：使用 `agent-prompt-lite.md` 或查看 `SCHEMA.md` 的精简模式。
+- 学习精简输出：使用 `agent-prompt-lite.md` 或查看 `../references/SCHEMA.md` 的精简模式。
 - 校验完整模式样例：
 
 ```text
