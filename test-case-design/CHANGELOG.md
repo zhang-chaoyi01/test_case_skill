@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.6 - 2026-11-28
+
+- 用例字段契约在 1.3.5 已切换到新体系（`用例性质`、`优先级`、`状态与依据`、`后置与清理`、`自动化状态`），本版把 SKILL.md 工作流、质量自检、METHODS.md、SECURITY.md 和 RELIABILITY.md 中残留的旧字段说明与示例同步到新契约
+- 校验脚本收紧 `状态与依据` 枚举：只接受 `可执行-需求原文`、`可执行-项目约定` 或 `待确认`；原先 `可执行-猜测`、`可执行-` 等任意后缀都会误判为可执行
+- `examples/README.md` 声明历史样例使用旧字段格式，仅用于演示追溯关系；新产出以 `references/schema.md` 为准
+- 用例校验脚本继续双轨兼容旧字段产物，历史文件仍可通过校验
+
 ## 1.3.5 - 2026-11-28
 
 - 补齐 WorkBuddy 平台上传必需的 frontmatter 字段：`agent_created`、`version`、`display_name`、`display_name_en`、`description_zh`、`description_en`

@@ -249,7 +249,7 @@ def validate_file(path: Path) -> tuple[int, int, list[str]]:
                 errors.append(f"{case_label}：无效优先级 {priority!r}")
 
             status_raw = field_value(body, "状态与依据")
-            if status_raw.startswith("可执行-"):
+            if status_raw in {"可执行-需求原文", "可执行-项目约定"}:
                 status = "可执行"
             elif status_raw == "待确认":
                 status = "待确认"
@@ -309,7 +309,12 @@ def discover(paths: list[str]) -> list[Path]:
     for raw_path in paths:
         path = Path(raw_path)
         if path.is_dir():
-            files.extend(sorted(path.glob("*.md")))
+            files.extend(
+                sorted(
+                    p for p in path.glob("*.md")
+                    if p.name.lower() != "readme.md"
+                )
+            )
         else:
             files.append(path)
     return files

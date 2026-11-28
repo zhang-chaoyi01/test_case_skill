@@ -15,6 +15,14 @@
 | `matrix row(s)` | 覆盖矩阵行数量 |
 | `case(s)` | 测试用例数量 |
 
+## 1.3.6 契约一致性加固
+
+- [x] `状态与依据` 只接受 `可执行-需求原文`、`可执行-项目约定`、`待确认`；`可执行-猜测` 与 `可执行-` 被拒绝
+- [x] SKILL.md 第 5 步、质量自检与 METHODS.md 的字段说明同步到 `references/schema.md` 当前契约
+- [x] SECURITY.md 与 RELIABILITY.md 的用例示例迁移到新字段体系
+- [x] `examples/README.md` 声明 6 个验收样例为历史字段格式，新产出不得照抄
+- [x] 版本递增至 `1.3.6`，CHANGELOG、README、agent-prompt-lite 与单文件版同步
+
 ## 1.3.5 审计加固
 
 - [x] 官方 `quick_validate.py` 通过

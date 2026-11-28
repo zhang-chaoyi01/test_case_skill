@@ -2,13 +2,13 @@
 name: test-case-design
 description: 根据页面需求生成可执行、可追溯的 Web 和响应式 UI 测试用例，覆盖组件状态、可访问性与相关异常；不用于纯接口、性能或专业安全测试。
 agent_created: true
-version: "1.3.5"
+version: "1.3.6"
 display_name: "通用 UI 测试用例设计"
 display_name_en: "General UI Test Case Designer"
 description_zh: "根据页面需求生成可执行、可追溯的 Web 和响应式 UI 测试用例"
 description_en: "Generate executable and traceable Web and responsive UI test cases from page requirements"
 metadata:
-  version: "1.3.5"
+  version: "1.3.6"
   short-description: "生成可追溯的通用 Web UI 测试用例"
 ---
 
@@ -84,7 +84,7 @@ metadata:
 
 ### 第 2 步：建立 UI 模型
 
-按 `references/schema.md` 建立页面、环境、组件、状态、数据、动作、依据、后置条件和清理模型。
+按 `references/schema.md` 建立页面、环境、组件、状态、数据、动作、依据和后置与清理模型。
 
 必须识别组件类型，而不只是识别字段和按钮：
 
@@ -159,12 +159,11 @@ component_id          # 组件编号
 
 用例字段和顺序见 `references/schema.md`。每条用例必须：
 
-- 通过 `覆盖项（coverage_ids）` 引用一个或多个矩阵 `id`（覆盖项编号）
-- 写平台和组件类型
-- 写需求来源编号
-- 写可执行状态和依据类型
-- 对会改变页面、数据或会话的流程写后置条件
-- 写测试数据、上传文件或会话的清理方式
+- 字段和顺序严格按 `references/schema.md` 的「测试用例」契约，包含 `用例描述`、`用例性质`、`优先级`、`状态与依据`、`覆盖项`、`需求来源`、`对象`、`自动化状态` 等全部字段
+- 通过 `覆盖项` 引用一个或多个矩阵 `id`（覆盖项编号）
+- `对象` 写平台和组件类型；`需求来源` 写 R 编号
+- `状态与依据` 只能写 `可执行-需求原文`、`可执行-项目约定` 或 `待确认`
+- `后置与清理` 合并描述页面、数据、会话变化和测试数据清理方式
 - 使用可观察、可判定的预期结果
 - 不把多个独立行为硬塞进一条用例
 
@@ -237,7 +236,7 @@ python scripts/validate_cases.py examples
 - [ ] 只加载了相关组件覆盖包
 - [ ] 矩阵每行都有 `source_refs`（需求来源编号）、`required_reason`（必测原因）和方法字段
 - [ ] 每个 `required: true`（必测：是）行至少被一条用例覆盖
-- [ ] 每条用例都有状态、依据、平台/组件、来源和覆盖项
+- [ ] 每条用例都有 `状态与依据`、`对象`、`需求来源`、`覆盖项` 和 `自动化状态`
 - [ ] 用例描述是完整句子，包含条件、操作和可观察结果，不是短语
 - [ ] 边界值每个点、特殊符号每个符号都单独成例，没有机械重复拆分
 - [ ] 可执行用例没有未确认的文案、阈值、平台或业务规则
@@ -245,5 +244,5 @@ python scripts/validate_cases.py examples
 - [ ] 有约束的字段按适用规则检查边界、格式、字符、空格和粘贴
 - [ ] 表格、文件、导航等组件使用了对应覆盖包
 - [ ] 安全、容错、可访问性和多端用例与页面风险相关
-- [ ] 修改类用例有后置条件和清理方式
+- [ ] 修改类用例的 `后置与清理` 覆盖页面、数据和会话变化及测试数据清理
 - [ ] 没有生成接口、性能和专业安全测试用例
