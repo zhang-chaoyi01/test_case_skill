@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -54,17 +55,46 @@ def check_source(version: str, errors: list[str]) -> None:
     require_text(ROOT / "CHANGELOG.md", f"## {version} ", "版本记录", errors)
 
 
+def child_env() -> dict[str, str]:
+    env = os.environ.copy()
+    env["PYTHONIOENCODING"] = "utf-8"
+    return env
+
+
 def check_agent_prompt(errors: list[str]) -> None:
     script = ROOT / "scripts" / "build_agent_prompt.py"
     result = subprocess.run(
         [sys.executable, str(script), "--check"],
         cwd=ROOT,
         text=True,
+        encoding="utf-8",
+        errors="replace",
+        env=child_env(),
         capture_output=True,
     )
     if result.returncode != 0:
         detail = (result.stdout + result.stderr).strip()
         errors.append(f"agent-prompt.md 未同步：{detail}")
+
+
+def check_description_legacy(errors: list[str]) -> None:
+    """每次发布自检都跑旧描述抽查，确认描述规则改动后没有残留。"""
+    script = ROOT / "scripts" / "check_description_legacy.py"
+    result = subprocess.run(
+        [sys.executable, str(script)],
+        cwd=ROOT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        env=child_env(),
+        capture_output=True,
+    )
+    if result.returncode != 0:
+        detail = (result.stdout + result.stderr).strip()
+        errors.append(f"check_description_legacy.py 未通过：{detail}")
+    else:
+        summary = result.stdout.strip().splitlines()
+        print("[check_description_legacy.py] " + (summary[-1] if summary else "通过"))
 
 
 def source_files() -> dict[str, bytes]:
@@ -102,6 +132,7 @@ def check_dist(version: str, errors: list[str]) -> None:
             "scripts/build_agent_prompt.py",
             "scripts/check_release.py",
             "scripts/check_description_legacy.py",
+            "scripts/export_csv.py",
         }
         for relative in sorted(required):
             if ZIP_PREFIX + relative not in names:
@@ -162,6 +193,7 @@ def main() -> int:
 
     check_source(version, errors)
     check_agent_prompt(errors)
+    check_description_legacy(errors)
     if not args.skip_dist:
         check_dist(version, errors)
 

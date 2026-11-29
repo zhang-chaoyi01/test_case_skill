@@ -58,20 +58,23 @@ CONCISE_CASE_FIELDS = (
     "测试数据",
     "操作步骤",
     "预期结果",
-    "后置与清理",
+    "执行结果",
 )
 FULL_CASE_FIELDS = CONCISE_CASE_FIELDS + (
     "覆盖项",
     "需求来源",
     "对象",
 )
+# 2.4.2 新增字段；历史用例通过 --legacy 豁免此项。
+NEW_FIELDS_242 = ("执行结果",)
+EXECUTION_RESULTS = {"未执行", "通过", "失败", "阻塞", "跳过"}
 # 精简模式必须内嵌机器可读覆盖矩阵，否则无法验证覆盖完整性。
 COVERAGE_BLOCK_MARKER = "<!-- COVERAGE_MATRIX_BEGIN"
 # 摘要中可自动统计的字段；“识别组件”无法从文档机器统计，不参与校验。
 SUMMARY_KEYS = (
     "用例总数", "可执行", "待确认", "正例", "反例",
     "可执行用例", "待确认用例",
-    "需求来源", "覆盖矩阵", "必覆盖项", "已覆盖", "覆盖缺口",
+    "需求来源", "覆盖矩阵", "必覆盖项",
 )
 
 
@@ -251,7 +254,7 @@ def parse_summary(text: str) -> dict[str, int]:
         if "用例描述：" in body:
             continue
         for line in body.splitlines():
-            m = re.match(r"^(.+?)：\s*(\d+)\s*$", line.strip())
+            m = re.match(r"^(.+?)：\s*(-?\d+)\s*$", line.strip())
             if m and m.group(1).strip() in SUMMARY_KEYS:
                 declared[m.group(1).strip()] = int(m.group(2))
     return declared
@@ -261,7 +264,6 @@ def compute_actual_stats(
     cases: list[tuple[int, str, str]],
     matrix_rows: list[MatrixRow],
     source_ids: set[str],
-    covered_ids: set[str],
 ) -> dict[str, int]:
     """从用例和矩阵实测统计数字，不依赖人工填写。"""
     total = len(cases)
@@ -274,7 +276,6 @@ def compute_actual_stats(
         1 for _line, _heading, body in cases
         if field_value(body, "用例性质") == "反例"
     )
-    matrix_ids = {row.id for row in matrix_rows}
     required_ids = {row.id for row in matrix_rows if row.required}
     return {
         "用例总数": total,
@@ -286,8 +287,6 @@ def compute_actual_stats(
         "反例": negative,
         "覆盖矩阵": len(matrix_rows),
         "必覆盖项": len(required_ids),
-        "已覆盖": len(covered_ids & matrix_ids),
-        "覆盖缺口": len(required_ids - covered_ids),
         "需求来源": len(source_ids),
     }
 
@@ -351,9 +350,7 @@ def fix_summary_file(
     matrix_rows, _errors = parse_matrix(matrix_text)
     source_ids = parse_source_ids(text) | parse_source_ids(matrix_text)
     cases = parse_cases(text)
-    mode = detect_mode(text, matrix_rows, source_ids, requested_mode, bool(matrix_path))
-    covered_ids = collect_covered_ids(cases, mode, legacy)
-    actual = compute_actual_stats(cases, matrix_rows, source_ids, covered_ids)
+    actual = compute_actual_stats(cases, matrix_rows, source_ids)
     changed = 0
 
     def replace_block(match: re.Match[str]) -> str:
@@ -362,7 +359,7 @@ def fix_summary_file(
         if "用例描述：" in body:
             return match.group(0)
         for key in SUMMARY_KEYS:
-            pattern = rf"(?m)^({re.escape(key)}：)\s*\d+\s*$"
+            pattern = rf"(?m)^({re.escape(key)}：)\s*-?\d+\s*$"
             body, count = re.subn(pattern, rf"\g<1>{actual[key]}", body)
             changed += count
         return match.group("prefix") + body + match.group("suffix")
@@ -445,6 +442,8 @@ def validate_file(
             fields = CONCISE_CASE_FIELDS
 
         for field in fields:
+            if legacy and field in NEW_FIELDS_242:
+                continue
             if not re.search(rf"(?m)^{re.escape(field)}：", body):
                 errors.append(f"{case_label}：缺少字段 {field}")
 
@@ -456,6 +455,11 @@ def validate_file(
             priority = field_value(body, "优先级")
             if priority not in {"P0", "P1", "P2"}:
                 errors.append(f"{case_label}：无效优先级 {priority!r}")
+
+            if not legacy:
+                execution = field_value(body, "执行结果")
+                if execution not in EXECUTION_RESULTS:
+                    errors.append(f"{case_label}：无效执行结果 {execution!r}")
 
         if is_old:
             status = field_value(body, "执行状态")
@@ -470,11 +474,11 @@ def validate_file(
         elif is_full:
             coverage_field = "覆盖项"
             source_field = "需求来源"
-            required_fields = ("对象", "后置与清理")
+            required_fields = ("对象",)
         else:
             coverage_field = None
             source_field = None
-            required_fields = ("后置与清理",)
+            required_fields = ()
 
         if is_full:
             coverage_ids = parse_ids(field_value(body, coverage_field))
@@ -535,9 +539,11 @@ def validate_file(
     # 摘要数字由脚本实测比对，防止手工填写与正文不一致。
     declared = parse_summary(text)
     if declared:
-        actual = compute_actual_stats(cases, matrix_rows, source_ids, covered_ids)
+        actual = compute_actual_stats(cases, matrix_rows, source_ids)
         for key, value in declared.items():
-            if value != actual.get(key):
+            if value < 0:
+                errors.append(f"摘要数字不能为负：{key} 声明 {value}")
+            elif value != actual.get(key):
                 errors.append(
                     f"摘要数字不符：{key} 声明 {value}，实际 {actual.get(key)}"
                 )

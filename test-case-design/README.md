@@ -13,7 +13,7 @@
 - 标注正例/反例和优先级
 - 按页面风险选择性补充 UI 安全与容错用例
 - 按组件加载表格、文件传输、导航/浮层、可访问性和多端/国际化覆盖包
-- 记录需求来源、后置与清理方式
+- 记录需求来源
 
 不用于纯接口、性能或专业安全测试。
 
@@ -35,6 +35,7 @@ scripts/build_agent_prompt.py    生成完整单文件版
 scripts/validate_cases.py        校验矩阵、字段、覆盖和摘要；可回写摘要
 scripts/check_release.py         检查版本、单文件版和发布包
 scripts/check_description_legacy.py 抽查旧式用例描述和旧规则表述
+scripts/export_csv.py            从 Markdown 导出 CSV（精简 8 字段 / 完整 11 字段）
 scripts/package_release.py       生成发布 zip
 CHANGELOG.md                     版本记录
 LICENSE                          MIT
@@ -48,7 +49,7 @@ WorkBuddy 可直接导入本目录，或使用 Releases 中的压缩包。导入
 
 ```powershell
 python -X utf8 scripts\validate_cases.py assets\registration-form-example.md
-python -X utf8 scripts\validate_cases.py --mode concise --matrix-file <矩阵文件> <精简用例文件>
+python -X utf8 scripts\validate_cases.py --mode concise <精简用例文件>
 python -X utf8 scripts\validate_cases.py --mode full <完整用例文件>
 python -X utf8 scripts\validate_cases.py --mode concise --legacy <历史精简用例>
 python -X utf8 scripts\validate_cases.py --fix-summary <用例文件>
@@ -89,9 +90,11 @@ python -X utf8 scripts\check_description_legacy.py
 精简输出只输出：
 
 1. UI 测试用例（三级标题带 `covers` 标注）
-2. 内嵌隐藏覆盖矩阵（HTML 注释块，渲染时不可见）
+2. 独立覆盖矩阵文件（与用例同目录的 `.matrix.md`）
 3. 极简摘要
 4. 未决问题
+
+默认同时导出 CSV，交付 Markdown + 矩阵 + CSV 三个文件。
 
 完整输出：
 
@@ -102,7 +105,7 @@ python -X utf8 scripts\check_description_legacy.py
 5. 完整摘要
 6. 未决问题
 
-矩阵行必须包含 `id`、`method`、`target`、`description`、`required`、`required_reason`、`source_refs`、`component_id` 和方法专属字段；完整输出可见，精简输出内嵌在 HTML 注释块中。摘要数字由校验脚本从正文实测比对，不能手填估算。
+矩阵行必须包含 `id`、`method`、`target`、`description`、`required`、`required_reason`、`source_refs`、`component_id` 和方法专属字段；完整输出写在用例文档内，精简输出写在同目录的独立矩阵文件中。摘要数字由校验脚本从正文实测比对，不能手填估算。
 
 精简输出用例字段：
 
@@ -114,7 +117,7 @@ python -X utf8 scripts\check_description_legacy.py
 测试数据
 操作步骤
 预期结果
-后置与清理
+执行结果：未执行 / 通过 / 失败 / 阻塞 / 跳过
 ```
 
 完整输出在上述字段后追加：
@@ -131,9 +134,9 @@ python -X utf8 scripts\check_description_legacy.py
 
 精简输出默认用例可执行；完整输出只有关键预期和数据都有依据时，用例才能标为“可执行”。页面实现观察可用于确认现状和准备数据，但不能替代产品预期。
 
-`用例描述` 用完整中文场景句写清“在哪个页面、什么条件下、做什么操作”，使用逗号或句号，不少于 10 字；结果只写在“预期结果”字段，不写进描述；不用 `[模块]` 方括号前缀。
+`用例描述` 用统一句式 `在{页面}，{条件}时，{操作}。`，逗号分段，不少于 10 字；条件写状态不写动作；结果只写在“预期结果”字段，不写进描述；不用 `[模块]` 方括号前缀。
 - 反例：`四项全空点击注册`、`[注册页] 用户名为空时点击“注册”，页面提示“请输入用户名”且不提交注册。`
-- 正例：`在注册页留空用户名并提交注册。`
+- 正例：`在注册页，用户名为空时，提交注册。`
 
 校验器会给出描述质量**软告警**（方括号前缀、少于 10 字、无中文标点、含结果措辞），告警不影响校验通过与否。
 
@@ -147,11 +150,10 @@ python -X utf8 scripts\check_description_legacy.py
 - 需求没给的实现口径标“待确认”；只缺文案时断言行为，不整条标记
 - 安全与容错按风险触发，不默认铺满所有页面
 - 可选字段的空值行为按需求判断
-- 修改类用例必须在 `后置与清理` 中说明变化和清理方式
 - 示例不作为业务规则
 
 ## 版本
 
-当前版本：`2.3.1`（正式版）
+当前版本：`2.4.7`（正式版）
 
 详细变更见 `CHANGELOG.md`。

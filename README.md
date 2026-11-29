@@ -8,7 +8,7 @@
 
 > “不要只让 AI 替你打字，要让 AI 替你把关。”
 
-[![Version](https://img.shields.io/badge/version-2.3.1-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v2.3.1)
+[![Version](https://img.shields.io/badge/version-2.4.7-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v2.4.7)
 [![License](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE)
 [![WorkBuddy](https://img.shields.io/badge/WorkBuddy-ready-7c3aed?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/latest)
 [![Codex](https://img.shields.io/badge/Codex-ready-111827?style=flat-square)](test-case-design/README.md)
@@ -32,7 +32,7 @@ test-case-design/
     SECURITY.md        UI 层安全测试
     RELIABILITY.md     弱网、断网、超时、重试
     packs/             组件覆盖包
-  scripts/             build_agent_prompt.py、validate_cases.py、check_release.py、check_description_legacy.py、package_release.py
+  scripts/             build_agent_prompt.py、validate_cases.py、check_release.py、check_description_legacy.py、export_csv.py、package_release.py
 ```
 
 ## 两种输出
@@ -51,7 +51,6 @@ test-case-design/
 测试数据：用户名 qa_new_001；密码 Abc123!；确认密码 Abc123!；同意协议勾选
 操作步骤：1. 填写四项  2. 勾选协议  3. 点击“注册”
 预期结果：1. 注册成功  2. 进入工作台首页并保持登录
-后置与清理：创建账号 qa_new_001；测试后删除账号或重置数据
 
 极简摘要：
 用例总数：1；可执行：1；待确认：0；正例：1；反例：0
@@ -83,15 +82,25 @@ UI 模型：
 测试数据：用户名 qa_new_001；密码 Abc123!；确认密码 Abc123!；同意协议勾选
 操作步骤：1. 填写四项  2. 勾选协议  3. 点击“注册”
 预期结果：1. 注册成功  2. 进入工作台首页并保持登录
-后置与清理：创建账号 qa_new_001；测试后删除账号或重置数据
 覆盖项：reg-submit-success
 需求来源：R04
 对象：Web / 注册流程
 
 完整摘要：
-需求来源：1；覆盖矩阵：1；必覆盖项：1；覆盖缺口：0
+需求来源：1；覆盖矩阵：1；必覆盖项：1
 未决问题：无
 ```
+
+### CSV 导出（给其他人）
+
+用例先按 Markdown 生成并校验，再导出 CSV 给同事或导入测试管理工具：
+
+```text
+python scripts/export_csv.py <用例文件.md>
+python scripts/export_csv.py --matrix-file <矩阵文件> --output-dir <目录> <用例文件.md>
+```
+
+CSV 是 Markdown 的额外交付文件：默认交付 Markdown + 矩阵 + CSV 三个文件。默认先校验源用例，未通过时拒绝导出；精简外置矩阵用例需用 `--matrix-file` 指定矩阵，`--force` 可跳过校验。精简输出 9 列（用例编号 + 8 字段）；完整输出 12 列（用例编号 + 11 字段，保留覆盖项、需求来源、对象）。UTF-8 BOM 编码，Excel 打开不乱码；前置条件、操作步骤、预期结果保留单元格内换行和原编号；`[待确认]` 并入用例编号列；`covers` 等内部注释不导出；危险公式前缀加单引号。源文件与矩阵不受影响，可反复导出。
 
 ## 适合这些场景
 
@@ -118,13 +127,13 @@ UI 模型：
 | 覆盖 | 容易漏边界 | 内部先建覆盖矩阵 |
 | 依据 | 容易顺手补文案 | 需求没给就不硬编 |
 | 追溯 | 用例散落 | 完整输出可追溯 |
-| 交付 | 常见只有步骤 | 前置、数据、步骤、预期、后置与清理 |
+| 交付 | 常见只有步骤 | 前置、数据、步骤、预期 |
 
 ## 30 秒上手
 
 ### WorkBuddy
 
-- [下载 `test-case-design-skill-v2.3.1.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v2.3.1/test-case-design-skill-v2.3.1.zip) 并导入
+- [下载 `test-case-design-skill-v2.4.7.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v2.4.7/test-case-design-skill-v2.4.7.zip) 并导入
 - 或直接导入 `test-case-design/` 文件夹
 
 ### Codex
@@ -155,7 +164,7 @@ Validation passed: 1 file(s), 4 matrix row(s), 4 case(s).
 ```
 
 - 精简输出只校验 8 个用例字段
-- 完整输出校验 11 个字段、矩阵、来源和覆盖缺口
+- 完整输出校验 11 个字段、矩阵、来源和必覆盖项门禁
 - 旧字段、空文件和未放入代码块的用例会被拒绝
 
 ## 支持这个项目
@@ -166,6 +175,6 @@ Validation passed: 1 file(s), 4 matrix row(s), 4 case(s).
 
 ## 版本
 
-当前版本：`2.3.1`（正式版）
+当前版本：`2.4.7`（正式版）
 
 变更记录见 `test-case-design/CHANGELOG.md`。
