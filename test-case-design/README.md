@@ -32,7 +32,8 @@ references/
   RELIABILITY.md                 按需触发的异常/容错测试
   packs/                         组件覆盖包
 scripts/build_agent_prompt.py    生成完整单文件版
-scripts/validate_cases.py        校验矩阵、字段和覆盖追溯
+scripts/validate_cases.py        校验矩阵、字段、覆盖和摘要；可回写摘要
+scripts/check_release.py         检查版本、单文件版和发布包
 scripts/package_release.py       生成发布 zip
 CHANGELOG.md                     版本记录
 LICENSE                          MIT
@@ -49,6 +50,10 @@ python -X utf8 scripts\validate_cases.py assets\registration-form-example.md
 python -X utf8 scripts\validate_cases.py --mode concise <精简用例文件>
 python -X utf8 scripts\validate_cases.py --mode full <完整用例文件>
 python -X utf8 scripts\validate_cases.py --mode concise --legacy <历史精简用例>
+python -X utf8 scripts\validate_cases.py --fix-summary <用例文件>
+python -X utf8 scripts\build_agent_prompt.py --check
+python -X utf8 scripts\check_release.py --skip-dist
+python -X utf8 scripts\check_release.py
 ```
 
 ## 在其他 Agent 中使用
@@ -141,6 +146,6 @@ python -X utf8 scripts\validate_cases.py --mode concise --legacy <历史精简�
 
 ## 版本
 
-当前版本：`2.1.0`（正式版）
+当前版本：`2.1.1`（正式版）
 
 详细变更见 `CHANGELOG.md`。

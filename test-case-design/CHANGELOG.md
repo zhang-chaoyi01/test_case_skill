@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.1 - 2026-11-29 · 正式版
+
+- `validate_cases.py` 新增 `--fix-summary`，按正文实测回写摘要数字
+- `build_agent_prompt.py` 新增 `--check`，检查单文件版是否过期
+- 新增 `check_release.py`，检查版本号、单文件版、发布说明和 zip 内容
+- `validate_cases.py` 的 auto 模式不再把内嵌精简矩阵误判为完整输出
+
 ## 2.1.0 - 2026-11-29 · 正式版
 
 - 生成端产出精简用例时，必须内嵌 `<!-- COVERAGE_MATRIX_BEGIN -->` 注释块和每条用例标题上的 `<!-- covers: Cxx -->`，与 `validate_cases.py --mode concise` 的覆盖门禁对齐

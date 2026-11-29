@@ -253,6 +253,70 @@ def parse_covers(heading: str) -> list[str]:
     return parse_ids(match.group(1)) if match else []
 
 
+def detect_mode(
+    text: str,
+    matrix_rows: list[MatrixRow],
+    source_ids: set[str],
+    requested_mode: str,
+) -> str:
+    """Resolve auto mode without treating a hidden concise matrix as full output."""
+    if requested_mode != "auto":
+        return requested_mode
+    if COVERAGE_BLOCK_MARKER in text:
+        return "concise"
+    return "full" if (matrix_rows or source_ids) else "concise"
+
+
+def collect_covered_ids(
+    cases: list[tuple[int, str, str]], mode: str, legacy: bool
+) -> set[str]:
+    covered: set[str] = set()
+    for _line, heading, body in cases:
+        if mode == "full":
+            covered.update(parse_ids(field_value(body, "覆盖项")))
+        elif not legacy:
+            covered.update(parse_covers(heading))
+    return covered
+
+
+SUMMARY_FENCE_RE = re.compile(
+    r"(?P<prefix>```(?:text|markdown)\s*\n)(?P<body>.*?)(?P<suffix>```)",
+    re.S,
+)
+
+
+def fix_summary_file(
+    path: Path, requested_mode: str, legacy: bool
+) -> tuple[bool, str]:
+    text = path.read_text(encoding="utf-8")
+    matrix_rows, _errors = parse_matrix(text)
+    source_ids = parse_source_ids(text)
+    cases = parse_cases(text)
+    mode = detect_mode(text, matrix_rows, source_ids, requested_mode)
+    covered_ids = collect_covered_ids(cases, mode, legacy)
+    actual = compute_actual_stats(cases, matrix_rows, source_ids, covered_ids)
+    changed = 0
+
+    def replace_block(match: re.Match[str]) -> str:
+        nonlocal changed
+        body = match.group("body")
+        if "用例描述：" in body:
+            return match.group(0)
+        for key in SUMMARY_KEYS:
+            pattern = rf"(?m)^({re.escape(key)}：)\s*\d+\s*$"
+            body, count = re.subn(pattern, rf"\g<1>{actual[key]}", body)
+            changed += count
+        return match.group("prefix") + body + match.group("suffix")
+
+    updated = SUMMARY_FENCE_RE.sub(replace_block, text)
+    if changed == 0:
+        return False, "未找到可更新的摘要块"
+    if updated == text:
+        return True, "摘要已是最新"
+    path.write_text(updated, encoding="utf-8")
+    return True, f"已更新 {changed} 个摘要数字"
+
+
 def parse_source_ids(text: str) -> set[str]:
     ids: set[str] = set()
     for line in text.splitlines():
@@ -279,9 +343,7 @@ def validate_file(
     covered_ids: set[str] = set()
     cases = parse_cases(text)
 
-    mode = requested_mode
-    if mode == "auto":
-        mode = "full" if (matrix_rows or source_ids) else "concise"
+    mode = detect_mode(text, matrix_rows, source_ids, requested_mode)
 
     if "用例标题：" in text:
         errors.append("检测到旧字段“用例标题”，1.3.4 起须改为“用例描述”")
@@ -451,6 +513,11 @@ def main() -> int:
         action="store_true",
         help="Skip embedded-matrix requirement for legacy concise files; summary numbers are still verified.",
     )
+    parser.add_argument(
+        "--fix-summary",
+        action="store_true",
+        help="Rewrite summary numbers from measured case and matrix data before validation.",
+    )
     args = parser.parse_args()
 
     missing = [raw for raw in args.paths if not Path(raw).exists()]
@@ -462,6 +529,19 @@ def main() -> int:
     if not files:
         print("No Markdown files found.", file=sys.stderr)
         return 1
+
+    if args.fix_summary:
+        fix_errors: list[str] = []
+        for path in files:
+            fixed, message = fix_summary_file(path, args.mode, args.legacy)
+            if fixed:
+                print(f"{path}: {message}")
+            else:
+                fix_errors.append(f"{path}: {message}")
+        if fix_errors:
+            for error in fix_errors:
+                print(f"- {error}", file=sys.stderr)
+            return 1
 
     total_rows = 0
     total_cases = 0

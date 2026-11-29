@@ -8,13 +8,13 @@
 name: test-case-design
 description: 根据页面需求生成可执行、可追溯的 Web 和响应式 UI 测试用例，覆盖组件状态、可访问性与相关异常；不用于纯接口、性能或专业安全测试。
 agent_created: true
-version: "2.1.0"
+version: "2.1.1"
 display_name: "通用 UI 测试用例设计"
 display_name_en: "General UI Test Case Designer"
 description_zh: "根据页面需求生成可执行、可追溯的 Web 和响应式 UI 测试用例"
 description_en: "Generate executable and traceable Web and responsive UI test cases from page requirements"
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
   short-description: "生成可追溯的通用 Web UI 测试用例"
 ---
 
