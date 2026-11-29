@@ -65,6 +65,14 @@ FULL_CASE_FIELDS = CONCISE_CASE_FIELDS + (
     "需求来源",
     "对象",
 )
+# 精简模式必须内嵌机器可读覆盖矩阵，否则无法验证覆盖完整性。
+COVERAGE_BLOCK_MARKER = "<!-- COVERAGE_MATRIX_BEGIN"
+# 摘要中可自动统计的字段；“识别组件”无法从文档机器统计，不参与校验。
+SUMMARY_KEYS = (
+    "用例总数", "可执行", "待确认", "正例", "反例",
+    "可执行用例", "待确认用例",
+    "需求来源", "覆盖矩阵", "必覆盖项", "已覆盖", "覆盖缺口",
+)
 
 
 @dataclass(frozen=True)
@@ -190,6 +198,61 @@ def parse_ids(value: str) -> list[str]:
     return [item.strip() for item in value.split(",") if item.strip()]
 
 
+def parse_summary(text: str) -> dict[str, int]:
+    """从摘要代码块读取声明的统计数字。"""
+    declared: dict[str, int] = {}
+    for match in re.finditer(r"```(?:text|markdown)\s*\n(.*?)```", text, re.S):
+        body = match.group(1)
+        if "用例描述：" in body:
+            continue
+        for line in body.splitlines():
+            m = re.match(r"^(.+?)：\s*(\d+)\s*$", line.strip())
+            if m and m.group(1).strip() in SUMMARY_KEYS:
+                declared[m.group(1).strip()] = int(m.group(2))
+    return declared
+
+
+def compute_actual_stats(
+    cases: list[tuple[int, str, str]],
+    matrix_rows: list[MatrixRow],
+    source_ids: set[str],
+    covered_ids: set[str],
+) -> dict[str, int]:
+    """从用例和矩阵实测统计数字，不依赖人工填写。"""
+    total = len(cases)
+    pending = sum(1 for _line, heading, _body in cases if "[待确认]" in heading)
+    positive = sum(
+        1 for _line, _heading, body in cases
+        if field_value(body, "用例性质") == "正例"
+    )
+    negative = sum(
+        1 for _line, _heading, body in cases
+        if field_value(body, "用例性质") == "反例"
+    )
+    matrix_ids = {row.id for row in matrix_rows}
+    required_ids = {row.id for row in matrix_rows if row.required}
+    return {
+        "用例总数": total,
+        "可执行": total - pending,
+        "待确认": pending,
+        "可执行用例": total - pending,
+        "待确认用例": pending,
+        "正例": positive,
+        "反例": negative,
+        "覆盖矩阵": len(matrix_rows),
+        "必覆盖项": len(required_ids),
+        "已覆盖": len(covered_ids & matrix_ids),
+        "覆盖缺口": len(required_ids - covered_ids),
+        "需求来源": len(source_ids),
+    }
+
+
+def parse_covers(heading: str) -> list[str]:
+    """从用例标题的注释中读取覆盖项，如 <!-- covers: C01, C02 -->。"""
+    match = re.search(r"<!--\s*covers:\s*([^>]+?)\s*-->", heading)
+    return parse_ids(match.group(1)) if match else []
+
+
 def parse_source_ids(text: str) -> set[str]:
     ids: set[str] = set()
     for line in text.splitlines():
@@ -205,7 +268,9 @@ def source_tokens(value: str) -> list[str]:
     return re.findall(r"\bR\d{2,}\b", value)
 
 
-def validate_file(path: Path, requested_mode: str = "auto") -> tuple[int, int, list[str]]:
+def validate_file(
+    path: Path, requested_mode: str = "auto", legacy: bool = False
+) -> tuple[int, int, list[str]]:
     text = path.read_text(encoding="utf-8")
     matrix_rows, errors = parse_matrix(text)
     matrix_ids = {row.id for row in matrix_rows}
@@ -305,10 +370,47 @@ def validate_file(path: Path, requested_mode: str = "auto") -> tuple[int, int, l
             if not field_value(body, field):
                 errors.append(f"{case_label}：{field} 不能为空")
 
+    # 精简输出仍须完成覆盖门禁：要求内嵌隐藏覆盖矩阵与每条用例的 covers 标注。
+    if mode == "concise" and cases and not legacy:
+        if COVERAGE_BLOCK_MARKER not in text:
+            errors.append(
+                "精简模式存在用例但未内嵌覆盖矩阵："
+                f"请在文档中加入 {COVERAGE_BLOCK_MARKER} 注释块，"
+                "并在每条用例标题标注 <!-- covers: Cxx -->"
+            )
+        else:
+            if not matrix_rows:
+                errors.append("精简模式已内嵌覆盖矩阵注释块，但未解析到有效矩阵行")
+            for line_number, heading, body in cases:
+                case_covers = parse_covers(heading)
+                if not case_covers:
+                    errors.append(
+                        f"第 {line_number} 行用例：精简模式缺少 <!-- covers: Cxx --> 标注"
+                    )
+                covered_ids.update(case_covers)
+                for coverage_id in case_covers:
+                    if coverage_id not in matrix_ids:
+                        errors.append(
+                            f"第 {line_number} 行用例：未定义覆盖项 {coverage_id}"
+                        )
+            missing = sorted(required_ids - covered_ids)
+            if cases and missing:
+                errors.append(f"必覆盖项未被用例引用：{', '.join(missing)}")
+
     if mode == "full":
         missing = sorted(required_ids - covered_ids)
         if cases and missing:
             errors.append(f"必覆盖项未被用例引用：{', '.join(missing)}")
+
+    # 摘要数字由脚本实测比对，防止手工填写与正文不一致。
+    declared = parse_summary(text)
+    if declared:
+        actual = compute_actual_stats(cases, matrix_rows, source_ids, covered_ids)
+        for key, value in declared.items():
+            if value != actual.get(key):
+                errors.append(
+                    f"摘要数字不符：{key} 声明 {value}，实际 {actual.get(key)}"
+                )
     return len(matrix_rows), len(cases), errors
 
 
@@ -342,7 +444,12 @@ def main() -> int:
         "--mode",
         choices=("auto", "concise", "full"),
         default="auto",
-        help="Validation mode. concise checks fields only; full checks fields, matrix and coverage.",
+        help="Validation mode. concise checks fields, embedded matrix and summary numbers; full also checks source table and traceability.",
+    )
+    parser.add_argument(
+        "--legacy",
+        action="store_true",
+        help="Skip embedded-matrix requirement for legacy concise files; summary numbers are still verified.",
     )
     args = parser.parse_args()
 
@@ -360,7 +467,7 @@ def main() -> int:
     total_cases = 0
     all_errors: list[str] = []
     for path in files:
-        rows, cases, errors = validate_file(path, args.mode)
+        rows, cases, errors = validate_file(path, args.mode, args.legacy)
         total_rows += rows
         total_cases += cases
         all_errors.extend(f"{path}: {error}" for error in errors)
