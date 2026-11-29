@@ -17,7 +17,7 @@ MATRIX_COLUMNS = {
     "source_refs",
     "component_id",
 }
-REQUIRED_REASONS = {"明确需求", "已批准约定", "强制风险", "补充项"}
+REQUIRED_REASONS = {"明确需求", "已批准约定", "强制风险", "方法推导", "补充项"}
 METHOD_FIELDS = {
     "等价类": ("class_type",),
     "边界值": ("boundary_type",),
@@ -186,6 +186,51 @@ def parse_cases(text: str) -> list[tuple[int, str, str]]:
     return cases
 
 
+DESCRIPTION_MIN_CHARS = 10
+DESCRIPTION_RESULT_WORDS = (
+    "页面提示",
+    "不提交注册",
+    "不进入工作台",
+    "跳转至",
+    "注册成功",
+    "页面显示",
+    "光标聚焦",
+    "被直接拦截",
+    "系统生成",
+)
+DESCRIPTION_PUNCTUATION = "，。；、：！？"
+
+
+def check_description_quality(cases: list[tuple[int, str, str]]) -> list[str]:
+    """Return non-blocking warnings about case description wording."""
+    warnings: list[str] = []
+    for line_number, _heading, body in cases:
+        description = field_value(body, "用例描述").strip()
+        if not description:
+            continue
+        label = f"第 {line_number} 行用例"
+        if re.match(r"^\[[^\]]+\]", description):
+            warnings.append(
+                f"{label}：用例描述使用 [模块] 方括号前缀，"
+                "建议用“在注册页……”等自然表达带出页面"
+            )
+        compact = re.sub(r"\s+", "", description)
+        if len(compact) < DESCRIPTION_MIN_CHARS:
+            warnings.append(
+                f"{label}：用例描述仅 {len(compact)} 字，"
+                "疑似标签式短语，建议写成完整场景句"
+            )
+        if not any(char in description for char in DESCRIPTION_PUNCTUATION):
+            warnings.append(f"{label}：用例描述没有中文标点，建议补逗号或句号")
+        for word in DESCRIPTION_RESULT_WORDS:
+            if word in description:
+                warnings.append(
+                    f"{label}：用例描述含结果措辞“{word}”，"
+                    "结果应只写在“预期结果”字段"
+                )
+    return warnings
+
+
 def field_value(body: str, field: str) -> str:
     match = re.search(
         rf"(?m)^{re.escape(field)}：\s*(.+?)\s*$",
@@ -253,16 +298,24 @@ def parse_covers(heading: str) -> list[str]:
     return parse_ids(match.group(1)) if match else []
 
 
+def load_external_matrix(path: Path) -> tuple[str, list[str]]:
+    """Read a standalone matrix file; return its text and any load errors."""
+    if not path.exists():
+        return "", [f"矩阵文件不存在：{path}"]
+    return path.read_text(encoding="utf-8"), []
+
+
 def detect_mode(
     text: str,
     matrix_rows: list[MatrixRow],
     source_ids: set[str],
     requested_mode: str,
+    external_matrix: bool = False,
 ) -> str:
     """Resolve auto mode without treating a hidden concise matrix as full output."""
     if requested_mode != "auto":
         return requested_mode
-    if COVERAGE_BLOCK_MARKER in text:
+    if external_matrix or COVERAGE_BLOCK_MARKER in text:
         return "concise"
     return "full" if (matrix_rows or source_ids) else "concise"
 
@@ -286,13 +339,19 @@ SUMMARY_FENCE_RE = re.compile(
 
 
 def fix_summary_file(
-    path: Path, requested_mode: str, legacy: bool
+    path: Path,
+    requested_mode: str,
+    legacy: bool,
+    matrix_path: Path | None = None,
 ) -> tuple[bool, str]:
     text = path.read_text(encoding="utf-8")
-    matrix_rows, _errors = parse_matrix(text)
-    source_ids = parse_source_ids(text)
+    matrix_text, load_errors = load_external_matrix(matrix_path) if matrix_path else (text, [])
+    if load_errors:
+        return False, load_errors[0]
+    matrix_rows, _errors = parse_matrix(matrix_text)
+    source_ids = parse_source_ids(text) | parse_source_ids(matrix_text)
     cases = parse_cases(text)
-    mode = detect_mode(text, matrix_rows, source_ids, requested_mode)
+    mode = detect_mode(text, matrix_rows, source_ids, requested_mode, bool(matrix_path))
     covered_ids = collect_covered_ids(cases, mode, legacy)
     actual = compute_actual_stats(cases, matrix_rows, source_ids, covered_ids)
     changed = 0
@@ -333,17 +392,23 @@ def source_tokens(value: str) -> list[str]:
 
 
 def validate_file(
-    path: Path, requested_mode: str = "auto", legacy: bool = False
+    path: Path,
+    requested_mode: str = "auto",
+    legacy: bool = False,
+    matrix_path: Path | None = None,
 ) -> tuple[int, int, list[str]]:
     text = path.read_text(encoding="utf-8")
-    matrix_rows, errors = parse_matrix(text)
+    matrix_text, load_errors = load_external_matrix(matrix_path) if matrix_path else (text, [])
+    if load_errors:
+        return 0, 0, load_errors
+    matrix_rows, errors = parse_matrix(matrix_text)
     matrix_ids = {row.id for row in matrix_rows}
     required_ids = {row.id for row in matrix_rows if row.required}
-    source_ids = parse_source_ids(text)
+    source_ids = parse_source_ids(text) | parse_source_ids(matrix_text)
     covered_ids: set[str] = set()
     cases = parse_cases(text)
 
-    mode = detect_mode(text, matrix_rows, source_ids, requested_mode)
+    mode = detect_mode(text, matrix_rows, source_ids, requested_mode, bool(matrix_path))
 
     if "用例标题：" in text:
         errors.append("检测到旧字段“用例标题”，1.3.4 起须改为“用例描述”")
@@ -432,17 +497,20 @@ def validate_file(
             if not field_value(body, field):
                 errors.append(f"{case_label}：{field} 不能为空")
 
-    # 精简输出仍须完成覆盖门禁：要求内嵌隐藏覆盖矩阵与每条用例的 covers 标注。
+    # 精简输出仍须完成覆盖门禁：矩阵可内嵌，也可用 --matrix-file 外置。
     if mode == "concise" and cases and not legacy:
-        if COVERAGE_BLOCK_MARKER not in text:
+        matrix_ready = bool(matrix_path) or COVERAGE_BLOCK_MARKER in text
+        if not matrix_ready:
             errors.append(
-                "精简模式存在用例但未内嵌覆盖矩阵："
+                "精简模式存在用例但没有覆盖矩阵："
                 f"请在文档中加入 {COVERAGE_BLOCK_MARKER} 注释块，"
-                "并在每条用例标题标注 <!-- covers: Cxx -->"
+                "或用 --matrix-file 指定独立矩阵文件；"
+                "每条用例标题仍需标注 <!-- covers: Cxx -->"
             )
         else:
             if not matrix_rows:
-                errors.append("精简模式已内嵌覆盖矩阵注释块，但未解析到有效矩阵行")
+                origin = "外部矩阵文件" if matrix_path else "内嵌覆盖矩阵注释块"
+                errors.append(f"精简模式{origin}未解析到有效矩阵行")
             for line_number, heading, body in cases:
                 case_covers = parse_covers(heading)
                 if not case_covers:
@@ -514,11 +582,20 @@ def main() -> int:
         help="Skip embedded-matrix requirement for legacy concise files; summary numbers are still verified.",
     )
     parser.add_argument(
+        "--matrix-file",
+        type=Path,
+        help="Standalone coverage matrix file for concise output; avoids hidden comments in the case document.",
+    )
+    parser.add_argument(
         "--fix-summary",
         action="store_true",
         help="Rewrite summary numbers from measured case and matrix data before validation.",
     )
     args = parser.parse_args()
+
+    if args.matrix_file and not args.matrix_file.exists():
+        print(f"矩阵文件不存在：{args.matrix_file}", file=sys.stderr)
+        return 1
 
     missing = [raw for raw in args.paths if not Path(raw).exists()]
     if missing:
@@ -529,11 +606,16 @@ def main() -> int:
     if not files:
         print("No Markdown files found.", file=sys.stderr)
         return 1
+    if args.matrix_file and len(files) != 1:
+        print("--matrix-file 只能对应一个用例文件，请单独指定路径。", file=sys.stderr)
+        return 1
 
     if args.fix_summary:
         fix_errors: list[str] = []
         for path in files:
-            fixed, message = fix_summary_file(path, args.mode, args.legacy)
+            fixed, message = fix_summary_file(
+                path, args.mode, args.legacy, args.matrix_file
+            )
             if fixed:
                 print(f"{path}: {message}")
             else:
@@ -546,11 +628,27 @@ def main() -> int:
     total_rows = 0
     total_cases = 0
     all_errors: list[str] = []
+    all_warnings: list[str] = []
     for path in files:
-        rows, cases, errors = validate_file(path, args.mode, args.legacy)
+        rows, cases, errors = validate_file(
+            path, args.mode, args.legacy, args.matrix_file
+        )
         total_rows += rows
         total_cases += cases
         all_errors.extend(f"{path}: {error}" for error in errors)
+        parsed_cases = parse_cases(path.read_text(encoding="utf-8"))
+        all_warnings.extend(
+            f"{path}: {warning}"
+            for warning in check_description_quality(parsed_cases)
+        )
+
+    if all_warnings:
+        shown = all_warnings[:10]
+        print(f"Description warnings ({len(all_warnings)}, non-blocking):")
+        for warning in shown:
+            print(f"- {warning}")
+        if len(all_warnings) > len(shown):
+            print(f"- 另有 {len(all_warnings) - len(shown)} 条未展示")
 
     if all_errors:
         print(f"Validation failed with {len(all_errors)} error(s):")

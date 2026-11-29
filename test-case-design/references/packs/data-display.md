@@ -146,4 +146,4 @@ permissions：可见、可编辑、可操作和数据范围
 |---|---|---|---|---|---|---|---|---|
 | dd-initial-state | 状态迁移 | 数据表格 | 首次加载的成功、空、失败和重试 | true | 明确需求 | R01 | data-table | from_state: 初始; event: 加载; to_state: 成功/空/失败; allowed: 允许 |
 | dd-search-filter | 判定表 | 搜索与筛选 | 关键词和筛选条件同时生效 | true | 明确需求 | R02 | data-table | rule_id: D01; condition_combo: 关键词加筛选; expected: 返回交集结果 |
-| dd-page-boundary | 边界值 | 分页 | 首页、末页和越界页码 | true | 明确需求 | R02 | data-table | boundary_type: 上点/离点 |
+| dd-page-boundary | 边界值 | 分页 | 首页、末页和越界页码 | true | 方法推导 | R02 | data-table | boundary_type: 上点/离点 |

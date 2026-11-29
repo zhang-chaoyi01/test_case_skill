@@ -130,6 +130,6 @@ cleanup：测试文件删除和服务端清理方式
 
 | id | method | target | description | required | required_reason | source_refs | component_id | 方法专属字段 |
 |---|---|---|---|---|---|---|---|---|
-| ft-size-boundary | 边界值 | 文件大小 | 0、上限和上限加一 | true | 明确需求 | R01 | file-upload | boundary_type: 上点/离点 |
+| ft-size-boundary | 边界值 | 文件大小 | 0、上限和上限加一 | true | 方法推导 | R01 | file-upload | boundary_type: 上点/离点 |
 | ft-partial-fail | 判定表 | 多文件上传 | 部分文件合法、部分非法 | false | 补充项 | R02 | file-upload | rule_id: D01; condition_combo: 合法文件加非法文件; expected: 按需求定义整体失败或部分成功 |
 | ft-import-row-error | 异常/容错 | 导入文件 | 表头正确但存在行级错误 | true | 明确需求 | R02 | file-import | failure_type: 行级校验 |

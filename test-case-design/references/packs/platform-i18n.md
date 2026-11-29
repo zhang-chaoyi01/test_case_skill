@@ -111,6 +111,6 @@ directions：LTR / RTL
 
 | id | method | target | description | required | required_reason | source_refs | component_id | 方法专属字段 |
 |---|---|---|---|---|---|---|---|---|
-| plat-breakpoint | 边界值 | 响应式布局 | 断点 N-1、N、N+1 | true | 明确需求 | R01 | page | boundary_type: 离点/上点/离点 |
+| plat-breakpoint | 边界值 | 响应式布局 | 断点 N-1、N、N+1 | true | 方法推导 | R01 | page | boundary_type: 离点/上点/离点 |
 | i18n-date-tz | 判定表 | 日期与时区 | 跨时区和月末日期 | true | 明确需求 | R02 | page | rule_id: D01; condition_combo: 跨时区且月末; expected: 按项目约定显示 |
 | i18n-rtl | 场景法 | RTL 页面 | 切换到 RTL 语言 | false | 补充项 | R02 | page | flow_type: 备选 |

@@ -34,6 +34,7 @@ references/
 scripts/build_agent_prompt.py    生成完整单文件版
 scripts/validate_cases.py        校验矩阵、字段、覆盖和摘要；可回写摘要
 scripts/check_release.py         检查版本、单文件版和发布包
+scripts/check_description_legacy.py 抽查旧式用例描述和旧规则表述
 scripts/package_release.py       生成发布 zip
 CHANGELOG.md                     版本记录
 LICENSE                          MIT
@@ -47,13 +48,14 @@ WorkBuddy 可直接导入本目录，或使用 Releases 中的压缩包。导入
 
 ```powershell
 python -X utf8 scripts\validate_cases.py assets\registration-form-example.md
-python -X utf8 scripts\validate_cases.py --mode concise <精简用例文件>
+python -X utf8 scripts\validate_cases.py --mode concise --matrix-file <矩阵文件> <精简用例文件>
 python -X utf8 scripts\validate_cases.py --mode full <完整用例文件>
 python -X utf8 scripts\validate_cases.py --mode concise --legacy <历史精简用例>
 python -X utf8 scripts\validate_cases.py --fix-summary <用例文件>
 python -X utf8 scripts\build_agent_prompt.py --check
 python -X utf8 scripts\check_release.py --skip-dist
 python -X utf8 scripts\check_release.py
+python -X utf8 scripts\check_description_legacy.py
 ```
 
 ## 在其他 Agent 中使用
@@ -129,7 +131,11 @@ python -X utf8 scripts\check_release.py
 
 精简输出默认用例可执行；完整输出只有关键预期和数据都有依据时，用例才能标为“可执行”。页面实现观察可用于确认现状和准备数据，但不能替代产品预期。
 
-`用例描述` 用完整中文句子写清“页面 + 条件 + 操作 + 可观察结果”，使用逗号、句号，不要只写功能名或短语。
+`用例描述` 用完整中文场景句写清“在哪个页面、什么条件下、做什么操作”，使用逗号或句号，不少于 10 字；结果只写在“预期结果”字段，不写进描述；不用 `[模块]` 方括号前缀。
+- 反例：`四项全空点击注册`、`[注册页] 用户名为空时点击“注册”，页面提示“请输入用户名”且不提交注册。`
+- 正例：`在注册页留空用户名并提交注册。`
+
+校验器会给出描述质量**软告警**（方括号前缀、少于 10 字、无中文标点、含结果措辞），告警不影响校验通过与否。
 
 ## 设计原则
 
@@ -146,6 +152,6 @@ python -X utf8 scripts\check_release.py
 
 ## 版本
 
-当前版本：`2.1.1`（正式版）
+当前版本：`2.3.1`（正式版）
 
 详细变更见 `CHANGELOG.md`。

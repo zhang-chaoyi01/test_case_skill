@@ -8,7 +8,7 @@
 
 > “不要只让 AI 替你打字，要让 AI 替你把关。”
 
-[![Version](https://img.shields.io/badge/version-2.1.1-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v2.1.1)
+[![Version](https://img.shields.io/badge/version-2.3.1-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v2.3.1)
 [![License](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE)
 [![WorkBuddy](https://img.shields.io/badge/WorkBuddy-ready-7c3aed?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/latest)
 [![Codex](https://img.shields.io/badge/Codex-ready-111827?style=flat-square)](test-case-design/README.md)
@@ -32,7 +32,7 @@ test-case-design/
     SECURITY.md        UI 层安全测试
     RELIABILITY.md     弱网、断网、超时、重试
     packs/             组件覆盖包
-  scripts/             build_agent_prompt.py、validate_cases.py、check_release.py、package_release.py
+  scripts/             build_agent_prompt.py、validate_cases.py、check_release.py、check_description_legacy.py、package_release.py
 ```
 
 ## 两种输出
@@ -124,7 +124,7 @@ UI 模型：
 
 ### WorkBuddy
 
-- [下载 `test-case-design-skill-v2.1.1.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v2.1.1/test-case-design-skill-v2.1.1.zip) 并导入
+- [下载 `test-case-design-skill-v2.3.1.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v2.3.1/test-case-design-skill-v2.3.1.zip) 并导入
 - 或直接导入 `test-case-design/` 文件夹
 
 ### Codex
@@ -166,6 +166,6 @@ Validation passed: 1 file(s), 4 matrix row(s), 4 case(s).
 
 ## 版本
 
-当前版本：`2.1.1`（正式版）
+当前版本：`2.3.1`（正式版）
 
 变更记录见 `test-case-design/CHANGELOG.md`。

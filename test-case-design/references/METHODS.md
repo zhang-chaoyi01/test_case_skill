@@ -30,7 +30,7 @@ target：字段/条件
 class_type：valid / invalid
 description：有效类 / 无效类说明
 required：true / false
-required_reason：明确需求 / 已批准约定 / 强制风险 / 补充项
+required_reason：明确需求 / 已批准约定 / 强制风险 / 方法推导 / 补充项
 source_refs：R01
 component_id：组件编号
 ```
@@ -81,7 +81,7 @@ target：字段/时间限制
 boundary_type：上点 / 内点 / 离点
 description：具体值和说明
 required：true / false
-required_reason：明确需求 / 已批准约定 / 强制风险 / 补充项
+required_reason：明确需求 / 已批准约定 / 强制风险 / 方法推导 / 补充项
 source_refs：R01
 component_id：组件编号
 ```
@@ -113,7 +113,7 @@ rule_id：D01 / D02 …
 condition_combo：条件 A=…，条件 B=…
 expected：期望结果或优先级
 required：true / false
-required_reason：明确需求 / 已批准约定 / 强制风险 / 补充项
+required_reason：明确需求 / 已批准约定 / 强制风险 / 方法推导 / 补充项
 source_refs：R01
 component_id：组件编号
 ```
@@ -154,7 +154,7 @@ event：触发事件
 to_state：目标状态
 allowed：允许 / 禁止
 required：true / false
-required_reason：明确需求 / 已批准约定 / 强制风险 / 补充项
+required_reason：明确需求 / 已批准约定 / 强制风险 / 方法推导 / 补充项
 source_refs：R01
 component_id：组件编号
 ```
@@ -183,7 +183,7 @@ target：流程
 flow_type：主流程 / 备选 / 异常
 description：流程说明
 required：true / false
-required_reason：明确需求 / 已批准约定 / 强制风险 / 补充项
+required_reason：明确需求 / 已批准约定 / 强制风险 / 方法推导 / 补充项
 source_refs：R01
 component_id：组件编号
 ```
@@ -219,7 +219,7 @@ target：页面/控件/操作
 experience_type：自动填充 / 键盘 / 多标签 / 长文本 / 输入法 …
 description：经验性异常点
 required：true / false
-required_reason：明确需求 / 已批准约定 / 强制风险 / 补充项
+required_reason：明确需求 / 已批准约定 / 强制风险 / 方法推导 / 补充项
 source_refs：R01
 component_id：组件编号
 ```
@@ -277,7 +277,7 @@ factors：因素 A/B/C
 levels：每个因素的水平
 orthogonal_row：O1 / O2 …
 required：true / false
-required_reason：明确需求 / 已批准约定 / 强制风险 / 补充项
+required_reason：明确需求 / 已批准约定 / 强制风险 / 方法推导 / 补充项
 source_refs：R01
 component_id：组件编号
 ```
@@ -300,7 +300,7 @@ component_id
 方法专属字段
 ```
 
-`required: true` 必须对应明确需求、已批准约定或强制风险，至少要被一条用例覆盖。`required: false` 对应“补充项”，可按风险省略。
+`required: true` 对应明确需求、已批准约定、强制风险或方法推导；需求原文写明的用“明确需求”，边界值/等价类/判定表等方法展开的用“方法推导”。每行至少要被一条用例覆盖。`required: false` 对应“补充项”，可按风险省略。
 
 特殊符号按字符类别选代表；高风险字符单独成例。同一类别的多个代表值可以写在同一用例的多个步骤中。
 
@@ -319,9 +319,9 @@ component_id
 
 精简输出还要满足机器可读契约：
 
-- 文档内嵌 `<!-- COVERAGE_MATRIX_BEGIN -->` 与 `<!-- COVERAGE_MATRIX_END -->` 注释块，块内是可被脚本解析的覆盖矩阵表格
+- 覆盖矩阵写成独立文件（默认 `<用例文件名>.matrix.md`），用例文档本体不放矩阵；已有内嵌注释块的旧用例可继续按原方式校验
 - 每条用例用三级标题 `###`，标题上写 `<!-- covers: C01, C02 -->`；待确认用例写 `### TC-054 [待确认] <!-- covers: C07 -->`
-- `covers` 只能引用矩阵中已存在的 `id`，精简输出不额外写 `覆盖项` 字段
+- `covers` 只能引用矩阵文件中已存在的 `id`，精简输出不额外写 `覆盖项` 字段
 - 摘要数字由脚本从正文实测比对，必须一致，不能手填估算
 
 最后校验：

@@ -101,6 +101,7 @@ def check_dist(version: str, errors: list[str]) -> None:
             "scripts/validate_cases.py",
             "scripts/build_agent_prompt.py",
             "scripts/check_release.py",
+            "scripts/check_description_legacy.py",
         }
         for relative in sorted(required):
             if ZIP_PREFIX + relative not in names:
