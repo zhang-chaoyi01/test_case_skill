@@ -32,10 +32,6 @@ CASE_FIELDS = (
 )
 # 完整输出额外字段；保留顺序与 SCHEMA 一致
 EXTRA_FIELDS = ("覆盖项", "需求来源", "对象")
-# 历史字段：识别后忽略，不能并入前一个字段
-IGNORED_FIELDS = ("后置与清理", "严重级别")
-NUMBERED_FIELDS = ("前置条件", "操作步骤", "预期结果")
-
 DANGEROUS_PREFIXES = ("=", "+", "-", "@")
 
 
@@ -57,22 +53,13 @@ def parse_case_body(body: str) -> dict[str, str]:
 
     def flush() -> None:
         if current is not None:
-            value = "\n".join(buffer).strip()
-            if current in NUMBERED_FIELDS:
-                # 兼容旧用例把 1. 2. 3. 用两个空格写在同一行的情况
-                value = re.sub(r"(?<=\S)[ \t]{2,}(?=\d+\.\s)", "\n", value)
-            fields[current] = value
+            fields[current] = "\n".join(buffer).strip()
 
     for line in lines:
         match = FIELD_LINE_RE.match(line)
-        field = match.group(1) if match else None
-        if field in IGNORED_FIELDS:
+        if match and match.group(1) in CASE_FIELDS + EXTRA_FIELDS:
             flush()
-            current = None
-            buffer = []
-        elif field in CASE_FIELDS + EXTRA_FIELDS:
-            flush()
-            current = field
+            current = match.group(1)
             # 去掉字段名与冒号，保留同一行的首个值（如 "操作步骤：1. 打开首页"）
             first_value = line.split("：", 1)[1].strip()
             buffer = [first_value] if first_value else []

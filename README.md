@@ -8,7 +8,7 @@
 
 > “不要只让 AI 替你打字，要让 AI 替你把关。”
 
-[![Version](https://img.shields.io/badge/version-2.4.7-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v2.4.7)
+[![Version](https://img.shields.io/badge/version-2.4.9-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v2.4.9)
 [![License](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE)
 [![WorkBuddy](https://img.shields.io/badge/WorkBuddy-ready-7c3aed?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/latest)
 [![Codex](https://img.shields.io/badge/Codex-ready-111827?style=flat-square)](test-case-design/README.md)
@@ -133,7 +133,7 @@ CSV 是 Markdown 的额外交付文件：默认交付 Markdown + 矩阵 + CSV �
 
 ### WorkBuddy
 
-- [下载 `test-case-design-skill-v2.4.7.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v2.4.7/test-case-design-skill-v2.4.7.zip) 并导入
+- [下载 `test-case-design-skill-v2.4.9.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v2.4.9/test-case-design-skill-v2.4.9.zip) 并导入
 - 或直接导入 `test-case-design/` 文件夹
 
 ### Codex
@@ -175,6 +175,6 @@ Validation passed: 1 file(s), 4 matrix row(s), 4 case(s).
 
 ## 版本
 
-当前版本：`2.4.7`（正式版）
+当前版本：`2.4.9`（正式版）
 
 变更记录见 `test-case-design/CHANGELOG.md`。
