@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.0 - 2026-11-30 · 正式版
+
+- `SKILL.md` 删除平台扩展顶层字段，仅保留标准 `name`、`description` 和 `metadata`
+- 精简提示词“错误推测”字段改为标准 `experience_type`
+- 发布脚本改为从 `metadata.version` 读取版本
+
 ## 2.4.9 - 2026-11-29 · 正式版
 
 - 前置条件、操作步骤、预期结果的每条结尾不写句号

@@ -18,9 +18,13 @@ ZIP_PREFIX = "test-case-design/"
 
 def read_version() -> str:
     text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-    match = re.search(r'(?m)^version:\s*"([^"]+)"', text)
+    match = re.search(
+        r'(?ms)^metadata:\s*\n(?:(?:[ \t]+[^\n]*)\n?)*?'
+        r'[ \t]+version:\s*"([^"]+)"',
+        text,
+    )
     if not match:
-        raise SystemExit("SKILL.md 中找不到 version")
+        raise SystemExit("SKILL.md metadata 中找不到 version")
     return match.group(1)
 
 

@@ -152,6 +152,6 @@ python -X utf8 scripts\check_description_legacy.py
 
 ## 版本
 
-当前版本：`2.4.9`（正式版）
+当前版本：`2.5.0`（正式版）
 
 详细变更见 `CHANGELOG.md`。
