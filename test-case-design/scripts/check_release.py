@@ -130,7 +130,6 @@ def check_dist(version: str, errors: list[str]) -> None:
             "CHANGELOG.md",
             "agent-prompt.md",
             "agent-prompt-lite.md",
-            "assets/registration-form-example.md",
             "references/SCHEMA.md",
             "scripts/validate_cases.py",
             "scripts/build_agent_prompt.py",

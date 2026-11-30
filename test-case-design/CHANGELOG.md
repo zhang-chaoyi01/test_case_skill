@@ -1,5 +1,28 @@
 # Changelog
 
+## 2.5.3 - 2026-11-30 · 正式版
+
+- 补充测试数据写法：精确值、已有数据、动态数据、非文本数据；已有数据和选项状态也写测试数据；合并原 `测试数据输入标准.txt`
+- 修正覆盖项合并规则：同一执行可证明多个覆盖项，不同输入、步骤或预期结果必须拆开
+- 去重：METHODS 删除全局覆盖规则，README 改为引用 SCHEMA 字段契约
+
+## 2.5.2 - 2026-11-30 · 正式版
+
+- 删除 `assets/` 目录：其中示例文档无任何文档引用、不参与运行，仅作为校验器的默认样本存在
+- `validate_cases.py` 移除默认校验目标 `assets/registration-form-example.md`，`paths` 改为必填；不带参数时直接报用法错误
+- `check_release.py` 移除对 `assets/registration-form-example.md` 的必需项检查
+- `README.md` 目录树、导入说明与用法示例同步，不再出现 `assets/`
+- 影响：校验器不再自带回归样本，每次校验必须显式传入用例文件
+
+## 2.5.1 - 2026-11-30 · 正式版
+
+- `display_name` 改为「功能测试用例设计」，`display_name_en` 改为 `Functional Test Case Designer`；`short-description`、SKILL/README/精简提示词的标题同步
+- `name` 保持 `test-case-design`：skill 规范要求 hyphen-case 且与目录名一致，`name` 是调用标识符，不能改中文
+- 恢复 `assets/` 四个示例文件（`registration-form-example.md`、`-concise.md`、`-external.md`、`-external.matrix.md`）；原目录被整体删除导致发布自检失败
+- 不再收录 `assets/registration-form-example.xlsx`：该文件含 2.4.0 已废弃的「后置与清理」列和 2.3.1 前的方括号描述句式，且无任何文档引用
+- 恢复 `agent_created`、`version`、`display_name`、`display_name_en`、`description_zh`、`description_en`，保证 WorkBuddy/豆包显示正常
+- 保留标准 `name`、`description` 和 `metadata.version`
+
 ## 2.5.0 - 2026-11-30 · 正式版
 
 - `SKILL.md` 删除平台扩展顶层字段，仅保留标准 `name`、`description` 和 `metadata`

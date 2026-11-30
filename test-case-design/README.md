@@ -1,4 +1,4 @@
-# 通用 UI 测试用例设计 Skill
+# 功能测试用例设计 Skill
 
 从 Web 页面需求生成可执行、可追溯的 UI 测试用例。
 
@@ -23,7 +23,6 @@
 SKILL.md                         技能主说明和输出契约
 agent-prompt.md                  通用单文件完整版
 agent-prompt-lite.md             小上下文精简版
-assets/                          输出模板与注册页精简/完整示例
 references/
   README.md                      覆盖包索引与跨包组合规则
   SCHEMA.md                      统一 UI 模型、矩阵和用例契约
@@ -43,12 +42,12 @@ LICENSE                          MIT
 
 ## 在 WorkBuddy 中使用
 
-WorkBuddy 可直接导入本目录，或使用 Releases 中的压缩包。导入时保留目录结构和模板文件。
+WorkBuddy 可直接导入本目录，或使用 Releases 中的压缩包。导入时保留目录结构。
 
 校验示例输出：
 
 ```powershell
-python -X utf8 scripts\validate_cases.py assets\registration-form-example.md
+python -X utf8 scripts\validate_cases.py <用例文件>
 python -X utf8 scripts\validate_cases.py --mode concise <精简用例文件>
 python -X utf8 scripts\validate_cases.py --mode full <完整用例文件>
 python -X utf8 scripts\validate_cases.py --mode concise --legacy <历史精简用例>
@@ -120,8 +119,6 @@ python -X utf8 scripts\check_description_legacy.py
 执行结果：未执行 / 通过 / 失败 / 阻塞 / 跳过
 ```
 
-`前置条件`逐条编号，一行一条。`前置条件`、`操作步骤`、`预期结果`的每条结尾不写句号。
-
 完整输出在上述字段后追加：
 
 ```text
@@ -130,13 +127,7 @@ python -X utf8 scripts\check_description_legacy.py
 对象
 ```
 
-需求或项目约定没有明确依据的，统一用标题 `[待确认]` 标记；需要确认的内容写入未决问题。
-
-测试类型、平台、生成方式、设计人写在文档开头，不逐条重复。
-
-精简输出默认用例可执行；完整输出只有关键预期和数据都有依据时，用例才能标为“可执行”。页面实现观察可用于确认现状和准备数据，但不能替代产品预期。
-
-`用例描述` 用一句完整的话，包含页面/模块、条件或状态、操作；描述较长时用逗号分开。
+字段写法、测试数据、待确认和覆盖拆分规则见 `references/SCHEMA.md`。
 
 ## 设计原则
 
@@ -152,6 +143,6 @@ python -X utf8 scripts\check_description_legacy.py
 
 ## 版本
 
-当前版本：`2.5.0`（正式版）
+当前版本：`2.5.3`（正式版）
 
 详细变更见 `CHANGELOG.md`。

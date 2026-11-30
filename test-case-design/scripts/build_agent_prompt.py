@@ -25,7 +25,7 @@ SOURCES = (
 def render() -> str:
     source_list = "、".join(SOURCES)
     parts = [
-        "# 通用 UI 测试用例设计 Skill · 单文件版",
+        "# 功能测试用例设计 Skill · 单文件版",
         "",
         f"> 本文件由 {source_list} 合并生成。",
         "",
