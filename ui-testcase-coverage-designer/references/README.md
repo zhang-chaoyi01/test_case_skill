@@ -6,11 +6,11 @@
 
 | 文件 | 适用组件 |
 |---|---|
-| `packs/data-display.md` | 表格、列表、卡片流、树、数据网格 |
-| `packs/file-transfer.md` | 上传、下载、导入、导出 |
-| `packs/navigation-overlay.md` | 弹窗、抽屉、菜单、Toast、标签页、历史返回 |
-| `packs/accessibility.md` | 键盘、焦点、读屏、对比度、放大 |
-| `packs/platform-i18n.md` | 多端、浏览器、断点、语言、时区、RTL |
+| `pack-data-display.md` | 表格、列表、卡片流、树、数据网格 |
+| `pack-file-transfer.md` | 上传、下载、导入、导出 |
+| `pack-navigation-overlay.md` | 弹窗、抽屉、菜单、Toast、标签页、历史返回 |
+| `pack-accessibility.md` | 键盘、焦点、读屏、对比度、放大 |
+| `pack-platform-i18n.md` | 多端、浏览器、断点、语言、时区、RTL |
 
 ## 其他参考
 

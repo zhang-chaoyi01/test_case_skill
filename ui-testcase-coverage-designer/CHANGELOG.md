@@ -1,5 +1,35 @@
 # Changelog
 
+## 2.5.7 - 2026-12-01 · 上架文案更新
+
+- `description` 改写：前置「生成、补充、评审」三类触发动作，补齐 PRD、原型、需求文档、测试点等输入词与表单、登录注册、列表表格、上传下载、弹窗导航等场景词，保留「不用于纯接口、性能或专业安全测试」的排除条件
+- `description_zh` 改为方法论导向文案，讲清「先拆来源 → 建 UI 模型与覆盖矩阵 → 再写用例」的流程与交付价值
+- `description_en` 同步补充排除条件
+- `examples_zh` 换成更贴近真实输入的说法，`examples_en` 保持不变
+- 技能内 `README.md` 与仓库根 README 对齐，避免发布包内仍是旧版技术说明
+- 覆盖规则、字段契约、脚本行为与 v2.5.6 完全一致
+
+## 2.5.6 - 2026-11-30 · 标识改名
+
+- 技能标识（`name`）由 `test-case-design` 改为 `ui-testcase-coverage-designer`：原名在技能市场已被占用，平台拒绝解析
+- 同步调整技能目录名、`ZIP_PREFIX` 与打包暂存目录，保持目录名与 `name` 一致
+- 根 README 移除指向已删除 `assets/` 的样例小节
+- 新增 AIGC 标识：frontmatter 隐式标识块（`Label` / `ContentProducer` / `ProduceID` / `ContentPropagator` / `PropagateID`）与正文显式标识，按《人工智能生成合成内容标识办法》与 GB 标准字段填写
+- 覆盖规则、字段契约、脚本行为与 v2.5.5 完全一致
+
+## 2.5.5 - 2026-11-30 · 目录结构合规
+
+- 拍平目录：`references/packs/*.md` 迁移为 `references/pack-*.md`，满足技能市场「仅支持两级目录」的解析限制
+- 同步修正 `SKILL.md`、`references/README.md`、`build_agent_prompt.py` 与两份 README 中的路径引用
+- 根 README 删除已不存在的 `assets/` 说明
+- 覆盖规则、字段契约、脚本行为与 v2.5.4 完全一致
+
+## 2.5.4 - 2026-11-30 · 上架准备
+
+- frontmatter 补齐上架必填项：新增 `author`，移除本地生成标记 `agent_created`
+- 新增 `examples_zh` / `examples_en`，供技能详情页「试试这样用」展示
+- 字段顺序按上架规范整理，`description` 语义与正文触发条件保持一致
+
 ## 2.5.3 - 2026-11-30 · 正式版
 
 - 补充测试数据写法：精确值、已有数据、动态数据、非文本数据；已有数据和选项状态也写测试数据；合并原 `测试数据输入标准.txt`

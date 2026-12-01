@@ -1,37 +1,38 @@
-# 🚀 Test Case Skill：告别 AI“流水账”用例，让大模型像资深架构师一样思考
+# 功能测试用例设计：让 AI 先想清楚，再写用例
 
-用 AI 生成测试用例，你是否也经常遇到这些崩溃瞬间：**漏测关键边界、忽略异常分支、甚至凭空捏造需求里根本没有的规则？**
+> 不是多写几条用例，而是先把覆盖想清楚。
 
-这个 Skill 专治各种“AI 幻觉”与“无效堆量”。它不仅能把你一句话需求变成**可直接执行的结构化用例**，更在底层内置了严谨的**“覆盖矩阵”**与**“需求追溯链”**。
+用 AI 生成用例，最怕漏边界、堆重复、凭空补规则。这个 Skill 先拆需求来源，再建 UI 模型和覆盖矩阵，最后才写用例；每条都能回答：覆盖了什么、依据是什么、哪里还要确认。
 
-无论你是要极简交付，还是应对严苛的测试评审，它都能让你用**最少的时间**，产出经得起推敲的高质量用例。
+既能给执行同学一份干净清单，也能给评审一份带矩阵和来源的追溯材料。少一点 AI 流水账，多一点能执行、能追溯、能评审的测试设计。
 
-> “不要只让 AI 替你打字，要让 AI 替你把关。”
-
-[![Version](https://img.shields.io/badge/version-2.5.3-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v2.5.3)
+[![Version](https://img.shields.io/badge/version-2.5.7-2563eb?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/tag/v2.5.7)
 [![License](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE)
 [![WorkBuddy](https://img.shields.io/badge/WorkBuddy-ready-7c3aed?style=flat-square)](https://github.com/zhang-chaoyi01/test_case_skill/releases/latest)
-[![Codex](https://img.shields.io/badge/Codex-ready-111827?style=flat-square)](test-case-design/README.md)
+[![Codex](https://img.shields.io/badge/Codex-ready-111827?style=flat-square)](ui-testcase-coverage-designer/README.md)
 
 (支持 Web、响应式及移动 Web 端；纯接口与性能测试请另寻他路)
 
 ## 目录
 
 ```text
-test-case-design/
+ui-testcase-coverage-designer/
   SKILL.md             技能主说明：输入、流程、输出模式
   agent-prompt.md      通用单文件完整版
   agent-prompt-lite.md 小上下文精简版
   CHANGELOG.md         版本记录
   LICENSE              MIT
-  assets/              输出模板与注册页精简/完整示例
   references/
     README.md          覆盖包索引与组合规则
     SCHEMA.md          UI 模型、覆盖矩阵和用例契约
     METHODS.md         测试设计方法
     SECURITY.md        UI 层安全测试
     RELIABILITY.md     弱网、断网、超时、重试
-    packs/             组件覆盖包
+    pack-data-display.md      表格、列表、卡片流
+    pack-file-transfer.md     上传、下载、导入、导出
+    pack-navigation-overlay.md 弹窗、抽屉、菜单、导航
+    pack-accessibility.md     键盘、焦点、读屏、对比度
+    pack-platform-i18n.md     多端、断点、语言、时区
   scripts/             build_agent_prompt.py、validate_cases.py、check_release.py、check_description_legacy.py、export_csv.py、package_release.py
 ```
 
@@ -44,7 +45,7 @@ test-case-design/
 ```text
 ### TC-001
 
-用例描述：[注册页] 输入合法用户名、密码和确认密码并勾选协议后点击“注册”，注册成功并进入工作台首页。
+用例描述：输入合法用户名、密码和确认密码，勾选协议后点击“注册”按钮。
 用例性质：正例
 优先级：P0
 前置条件：1. 注册页可正常打开  2. 用户名 qa_new_001 未被注册
@@ -75,7 +76,7 @@ UI 模型：
 
 ### TC-001
 
-用例描述：[注册页] 输入合法用户名、密码和确认密码并勾选协议后点击“注册”，注册成功并进入工作台首页。
+用例描述：输入合法用户名、密码和确认密码，勾选协议后点击“注册”按钮。
 用例性质：正例
 优先级：P0
 前置条件：1. 注册页可正常打开  2. 用户名 qa_new_001 未被注册
@@ -133,15 +134,15 @@ CSV 是 Markdown 的额外交付文件：默认交付 Markdown + 矩阵 + CSV �
 
 ### WorkBuddy
 
-- [下载 `test-case-design-skill-v2.5.3.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v2.5.3/test-case-design-skill-v2.5.3.zip) 并导入
-- 或直接导入 `test-case-design/` 文件夹
+- [下载 `test-case-design-skill-v2.5.7.zip`](https://github.com/zhang-chaoyi01/test_case_skill/releases/download/v2.5.7/test-case-design-skill-v2.5.7.zip) 并导入
+- 或直接导入 `ui-testcase-coverage-designer/` 文件夹
 
 ### Codex
 
-将 `test-case-design/` 放入：
+将 `ui-testcase-coverage-designer/` 放入：
 
 ```text
-%USERPROFILE%\.codex\skills\test-case-design
+%USERPROFILE%\.codex\skills\ui-testcase-coverage-designer
 ```
 
 ### 其他 Agent
@@ -152,10 +153,6 @@ CSV 是 Markdown 的额外交付文件：默认交付 Markdown + 矩阵 + CSV �
 | ChatGPT / Claude Projects | 上传完整目录，或使用 `agent-prompt.md` |
 | Cursor / Cline / Windsurf | 规则文件 + `agent-prompt-lite.md` |
 | Dify / Coze | 系统提示词 + 知识库 |
-
-## 先看样例
-
-[注册页用例模板](test-case-design/assets/registration-form-example.md) 同时展示精简输出、完整输出，以及需求来源、覆盖矩阵和用例的追溯关系。
 
 ## 已验证
 
@@ -175,6 +172,6 @@ Validation passed: 1 file(s), 4 matrix row(s), 4 case(s).
 
 ## 版本
 
-当前版本：`2.5.3`（正式版）
+当前版本：`2.5.7`（正式版）
 
-变更记录见 `test-case-design/CHANGELOG.md`。
+变更记录见 `ui-testcase-coverage-designer/CHANGELOG.md`。

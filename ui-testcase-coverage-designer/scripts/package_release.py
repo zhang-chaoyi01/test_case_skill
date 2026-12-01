@@ -42,8 +42,8 @@ def main() -> None:
     output = args.output or REPO / "dist" / f"test-case-design-skill-v{version}.zip"
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    with tempfile.TemporaryDirectory(prefix="test-case-design-") as temp:
-        staged = Path(temp) / "test-case-design"
+    with tempfile.TemporaryDirectory(prefix="ui-testcase-coverage-designer-") as temp:
+        staged = Path(temp) / "ui-testcase-coverage-designer"
         shutil.copytree(
             ROOT,
             staged,

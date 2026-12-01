@@ -1,18 +1,34 @@
 ---
-name: test-case-design
-description: 根据页面需求生成可执行、可追溯的 Web 和响应式 UI 测试用例，覆盖组件状态、可访问性与相关异常；不用于纯接口、性能或专业安全测试。
-agent_created: true
-version: "2.5.3"
+AIGC:
+  Label: "1"
+  ContentProducer: "WorkBuddy"
+  ProduceID: "ui-testcase-coverage-designer"
+  ContentPropagator: "WorkBuddy"
+  PropagateID: "ui-testcase-coverage-designer"
+name: ui-testcase-coverage-designer
+version: "2.5.7"
+author: "zcy"
 display_name: "功能测试用例设计"
 display_name_en: "Functional Test Case Designer"
-description_zh: "根据页面需求生成可执行、可追溯的 Web 和响应式 UI 测试用例"
-description_en: "Generate executable and traceable Web and responsive UI test cases from page requirements"
+description: 当用户提供页面需求、PRD、原型、需求文档或测试点，要求生成、补充或评审 UI/功能测试用例时使用。支持表单、登录注册、列表表格、上传下载、弹窗导航等 Web 和响应式页面，覆盖边界值、异常分支、状态变化、权限、可访问性，并输出需求来源、覆盖矩阵和可执行用例。不用于纯接口、性能或专业安全测试。
+description_zh: "根据 PRD、需求文档、原型或测试点，生成、补充和评审可执行、可追溯的 UI/功能测试用例，覆盖边界值、异常分支、状态变化、组件场景和覆盖矩阵。"
+description_en: "Turn page requirements into executable UI test cases: build a coverage matrix first, with every case traceable to its source requirement. Not for API-only, performance, or professional security testing."
+examples_zh:
+  - "根据这份需求文档生成测试用例"
+  - "这个页面的边界和异常场景补一下"
+  - "根据需求文档生成完整版测试用例，有覆盖项，可追溯需求"
+examples_en:
+  - "Generate UI test cases from this login page requirement and export a CSV for review"
+  - "Check which required coverage items this test case set is missing and fill the gaps"
+  - "Split the upload boundary values into one case per boundary point instead of merging them"
 metadata:
-  version: "2.5.3"
+  version: "2.5.7"
   short-description: "生成可追溯的功能测试用例"
 ---
 
 # 功能测试用例设计 Skill
+
+> 本文档由 AI 辅助生成，经人工审核、实测与多轮修订。
 
 把页面需求转成可执行、可追溯的 UI 测试用例。
 
@@ -106,11 +122,11 @@ metadata:
 | 页面能力 | 按需读取 |
 |---|---|
 | 表单、字段、选择、搜索输入 | `references/METHODS.md` |
-| 表格、列表、筛选、排序、分页、批量操作 | `references/packs/data-display.md` |
-| 上传、下载、导入、导出 | `references/packs/file-transfer.md` |
-| 弹窗、抽屉、菜单、标签页、导航、历史返回 | `references/packs/navigation-overlay.md` |
-| 键盘、焦点、读屏、对比度、放大 | `references/packs/accessibility.md` |
-| 多设备、浏览器、断点、语言、时区、RTL | `references/packs/platform-i18n.md` |
+| 表格、列表、筛选、排序、分页、批量操作 | `references/pack-data-display.md` |
+| 上传、下载、导入、导出 | `references/pack-file-transfer.md` |
+| 弹窗、抽屉、菜单、标签页、导航、历史返回 | `references/pack-navigation-overlay.md` |
+| 键盘、焦点、读屏、对比度、放大 | `references/pack-accessibility.md` |
+| 多设备、浏览器、断点、语言、时区、RTL | `references/pack-platform-i18n.md` |
 | 注入、回显、敏感信息、权限呈现 | `references/SECURITY.md` |
 | 慢响应、断网、重试、重复提交 | `references/RELIABILITY.md` |
 

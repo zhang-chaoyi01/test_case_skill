@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
 DIST = REPO / "dist"
 EXCLUDED_NAMES = {"__pycache__", ".DS_Store", "Thumbs.db"}
-ZIP_PREFIX = "test-case-design/"
+ZIP_PREFIX = "ui-testcase-coverage-designer/"
 
 
 def read_version() -> str:
@@ -144,8 +144,13 @@ def check_dist(version: str, errors: list[str]) -> None:
             if name.endswith("/"):
                 continue
             relative = name.removeprefix(ZIP_PREFIX)
-            if relative.startswith(("agents/", "examples/", "checklists/")):
+            if relative.startswith(("agents/", "examples/", "checklists/", "packs/")):
                 errors.append(f"{archive_path}: 包含已删除目录 {relative}")
+            if len(relative.split("/")) > 2:
+                errors.append(
+                    f"{archive_path}: 目录层级超限 {relative}"
+                    "（技能市场仅支持 根目录/二级目录/文件）"
+                )
 
         zip_skill = archive.read(ZIP_PREFIX + "SKILL.md").decode("utf-8")
         if f'version: "{version}"' not in zip_skill:
